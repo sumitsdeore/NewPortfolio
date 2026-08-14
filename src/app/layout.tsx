@@ -4,7 +4,6 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { SITE } from "@/data/site";
 
 const syncopate = Syncopate({
   weight: ["400", "700"],
@@ -82,9 +81,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   verification: {
-    google: "google-site-verification-placeholder",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     other: {
-      "msvalidate.01": "bing-verification-placeholder",
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
     },
   },
 };

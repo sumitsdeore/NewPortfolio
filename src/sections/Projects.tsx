@@ -8,6 +8,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { PROJECTS, type Project } from "@/data/projects";
 
+import Link from "next/link";
+
 function ProjectCard({
   project,
   onOpen,
@@ -128,14 +130,25 @@ function ProjectModal({
           </div>
         </div>
 
-        <div className="mt-8 flex gap-3">
-          <a
-            href={project.links.github ?? "#"}
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            href={`/projects/${project.slug}`}
             data-cursor="button"
-            className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-white focus-ring"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105 focus-ring shadow-[0_0_20px_rgba(255,255,255,0.15)]"
           >
-            <FaGithub size={15} /> GitHub
-          </a>
+            View full case study <ArrowUpRight size={15} />
+          </Link>
+          {project.links.github && (
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="button"
+              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-white focus-ring hover:border-white/25"
+            >
+              <FaGithub size={15} /> GitHub
+            </a>
+          )}
         </div>
       </motion.div>
     </motion.div>
