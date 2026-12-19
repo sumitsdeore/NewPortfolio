@@ -166,3 +166,116 @@ strong, b, .text-highlight {
   outline: 2px solid var(--white);
   outline-offset: 3px;
 }
+
+/* ---------------------------------------------------------------------------
+   Hero stage (hero-redesign)
+   Warm, full-bleed gradient backdrop + giant name + blended portrait.
+   All values live here so the hero can be re-tuned without touching markup.
+--------------------------------------------------------------------------- */
+.hero-stage {
+  --hero-ink: #fff6ec;
+  --hero-ink-dim: rgba(255, 246, 236, 0.72);
+  --hero-ember: #ff8a3d;
+  --hero-amber: #f7a833;
+  --hero-ember-ink: #1c0d04; /* text on amber, ~9.5:1 */
+  background-color: #0a0604;
+}
+
+.hero-backdrop {
+  background-color: #0a0604;
+  background-image:
+    /* warm rim light directly behind the head, so the hair separates from the
+       dark scrim without a cut-out edge */
+    radial-gradient(26% 24% at 50% 27%, rgba(255, 150, 72, 0.28) 0%, rgba(255, 140, 60, 0.08) 55%, rgba(0, 0, 0, 0) 78%),
+    /* dark scrim behind the portrait: keeps the studio-black photo background
+       invisible and gives the face contrast */
+    radial-gradient(46% 52% at 50% 44%, rgba(14, 10, 8, 0.98) 0%, rgba(12, 8, 6, 0.92) 58%, rgba(10, 7, 5, 0.5) 78%, rgba(0, 0, 0, 0) 90%),
+    /* warm field */
+    radial-gradient(95% 78% at 16% 2%, rgba(255, 143, 66, 0.62) 0%, rgba(214, 92, 24, 0.26) 40%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(80% 70% at 88% 12%, rgba(255, 173, 96, 0.34) 0%, rgba(0, 0, 0, 0) 62%),
+    linear-gradient(178deg, #2b1509 0%, #1d0d06 38%, #100805 68%, #050302 100%);
+}
+
+/* Darkens the corners and the very bottom so the hero meets the black page. */
+.hero-vignette {
+  background-image:
+    radial-gradient(120% 95% at 50% 42%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.78) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.55) 88%, #050302 100%);
+}
+
+.hero-grain {
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Giant name: condensed, heavy, tight. Sized by the SVG viewBox so it always
+   fills the width and never clips. */
+.hero-name {
+  font-family: var(--font-hero), "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  fill: var(--hero-ink);
+  letter-spacing: 0;
+}
+
+/* The portrait is blended, never cut out: the near-black studio background
+   disappears into the warm gradient, and the mask feathers every edge. */
+/* Masks use white/transparent stops so they work whether the engine treats the
+   mask as alpha or luminance. */
+.hero-portrait {
+  mix-blend-mode: screen;
+  /* Lifting contrast clips the studio-black background to true black, so
+     `screen` contributes nothing where the photo meets the gradient. */
+  filter: saturate(1.06) contrast(1.16) brightness(0.99);
+  /* One radial mask feathers all four edges: opaque across the face, fading
+     before the sides and the bottom so the photo dissolves into the gradient.
+     No mask-composite needed, so it behaves the same in every engine. */
+  -webkit-mask-image: radial-gradient(
+    70% 62% at 50% 30%,
+    #fff 34%,
+    rgba(255, 255, 255, 0.62) 58%,
+    rgba(255, 255, 255, 0.22) 78%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    70% 62% at 50% 30%,
+    #fff 34%,
+    rgba(255, 255, 255, 0.62) 58%,
+    rgba(255, 255, 255, 0.22) 78%,
+    transparent 92%
+  );
+}
+
+.hero-portrait-shade {
+  background-image: radial-gradient(72% 66% at 50% 33%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.55) 82%, rgba(0, 0, 0, 0.8) 100%);
+  mix-blend-mode: multiply;
+}
+
+.hero-pill {
+  background: rgba(255, 246, 236, 0.06);
+  border: 1px solid rgba(255, 246, 236, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero-pill-active {
+  background: #fff6ec;
+  border-color: #fff6ec;
+  color: #1a0d05;
+}
+
+.hero-cta {
+  background-image: linear-gradient(135deg, #ffb457 0%, #ff8a3d 55%, #f2721f 100%);
+  color: var(--hero-ember-ink);
+  box-shadow: 0 10px 30px -12px rgba(255, 122, 26, 0.7);
+}
+
+.hero-cta:hover {
+  box-shadow: 0 16px 38px -12px rgba(255, 138, 61, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait {
+    transition: none !important;
+  }
+}

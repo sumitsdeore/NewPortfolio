@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Syncopate, Syne, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CustomCursor } from "@/components/layout/CustomCursor";
@@ -15,6 +16,17 @@ const syncopate = Syncopate({
 const syne = Syne({
   subsets: ["latin"],
   variable: "--font-syne",
+  display: "swap",
+});
+
+// Hero display face: condensed heavy grotesque used for the giant name in the
+// hero. Self-hosted (single latin woff2, ~18 KB) so the build never depends on
+// a network fetch at compile time.
+const anton = localFont({
+  src: "../fonts/Anton-latin.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--font-hero",
   display: "swap",
 });
 
@@ -155,7 +167,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${syncopate.variable} ${syne.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`${syncopate.variable} ${syne.variable} ${plusJakarta.variable} ${anton.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

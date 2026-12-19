@@ -6,11 +6,22 @@ import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { SITE } from "@/data/site";
 import { Menu, X } from "lucide-react";
 
-export function Navbar() {
+type NavbarProps = {
+  /**
+   * "default" — the original dark glass bar, used outside the home page.
+   * "hero"    — floating pill bar built for the warm hero: brand left, links as
+   *             pills with the current section filled in, amber Resume pill.
+   */
+  variant?: "default" | "hero";
+};
+
+export function Navbar({ variant = "default" }: NavbarProps) {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("#home");
+  const isHero = variant === "hero";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -23,6 +34,27 @@ export function Navbar() {
     else document.body.style.overflow = "";
   }, [open]);
 
+  // Highlights the section currently in view (hero variant only).
+  useEffect(() => {
+    if (!isHero) return;
+    const sections = SITE.nav
+      .map((item) => document.getElementById(item.href.replace("#", "")))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(`#${visible.target.id}`);
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.25, 0.75] }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isHero]);
+
   return (
     <motion.header
       animate={{ y: hidden ? -100 : 0 }}
@@ -30,40 +62,71 @@ export function Navbar() {
       className="fixed top-4 left-0 right-0 z-[80] flex justify-center px-4"
     >
       <nav
-        className={`glass flex w-full max-w-4xl items-center justify-between rounded-full px-5 py-3 transition-shadow ${
-          scrolled ? "shadow-[0_8px_40px_-12px_rgba(255,0,127,0.35)]" : ""
-        }`}
+        className={
+          isHero
+            ? `hero-pill flex w-full max-w-5xl items-center justify-between gap-2 rounded-full py-2 pl-5 pr-2 transition-shadow ${
+                scrolled
+                  ? "shadow-[0_16px_50px_-20px_rgba(0,0,0,0.9)]"
+                  : "shadow-[0_10px_40px_-24px_rgba(0,0,0,0.8)]"
+              }`
+            : `glass flex w-full max-w-4xl items-center justify-between rounded-full px-5 py-3 transition-shadow ${
+                scrolled ? "shadow-[0_8px_40px_-12px_rgba(255,0,127,0.35)]" : ""
+              }`
+        }
       >
         <a
           href="#home"
           data-cursor="link"
-          className="font-display text-sm font-semibold tracking-tight text-white focus-ring rounded"
+          className={
+            isHero
+              ? "hero-name rounded text-[13px] uppercase tracking-[0.14em] text-[var(--hero-ink)] focus-ring"
+              : "font-display text-sm font-semibold tracking-tight text-white focus-ring rounded"
+          }
         >
           {SITE.name}
-          <span className="text-blue">.</span>
+          {!isHero && <span className="text-blue">.</span>}
         </a>
 
-        <ul className="hidden items-center gap-7 md:flex">
-          {SITE.nav.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                data-cursor="link"
-                className="group relative text-sm text-muted transition-colors hover:text-white focus-ring rounded"
-              >
-                {item.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-gradient-to-r from-blue to-cyan transition-all duration-300 group-hover:w-full" />
-              </a>
-            </li>
-          ))}
+        <ul className={isHero ? "hidden items-center gap-1 md:flex" : "hidden items-center gap-7 md:flex"}>
+          {SITE.nav.map((item) => {
+            const isActive = isHero && active === item.href;
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  data-cursor="link"
+                  aria-current={isActive ? "true" : undefined}
+                  className={
+                    isHero
+                      ? `focus-ring block rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                          isActive
+                            ? "hero-pill-active"
+                            : "text-[var(--hero-ink-dim)] hover:bg-white/10 hover:text-[var(--hero-ink)]"
+                        }`
+                      : "group relative text-sm text-muted transition-colors hover:text-white focus-ring rounded"
+                  }
+                >
+                  {item.label}
+                  {!isHero && (
+                    <span className="absolute -bottom-1 left-0 h-px w-0 bg-gradient-to-r from-blue to-cyan transition-all duration-300 group-hover:w-full" />
+                  )}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <Link
           href="/resume"
           data-cursor="button"
-          className="hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-transform hover:scale-105 md:block focus-ring"
+          className={
+            isHero
+              ? "hero-cta focus-ring hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-shadow md:inline-flex"
+              : "hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-transform hover:scale-105 md:block focus-ring"
+          }
         >
           Resume
+          {isHero && <span aria-hidden="true">→</span>}
         </Link>
 
         <button
@@ -94,6 +157,15 @@ export function Navbar() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                href="/resume"
+                onClick={() => setOpen(false)}
+                className="text-lg text-white"
+              >
+                Resume
+              </Link>
+            </li>
           </ul>
         </motion.div>
       )}

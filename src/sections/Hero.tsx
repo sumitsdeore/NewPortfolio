@@ -1,172 +1,215 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown } from "lucide-react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import { SITE } from "@/data/site";
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { SITE } from "@/data/site";
+
+/* ---------------------------------------------------------------------------
+   HERO PORTRAIT — single-file swap
+   Replace public/MyPhoto.png (keep the same filename) and the hero picks the
+   new photo up. No other change needed.
+
+   Requirements for the replacement photo:
+     • 800 x 756 px or larger, same 1.06:1 landscape ratio (or any size with
+       that ratio — the frame crops to 4:5 around the centre).
+     • Head-and-shoulders, subject centred, eyes around 38–42% from the top,
+       shoulders running off the bottom edge.
+     • Near-black background. The photo is blended with `mix-blend-mode: screen`
+       and feathered with a mask, so a black backdrop vanishes into the warm
+       gradient. A light or busy background will read as a grey haze.
+--------------------------------------------------------------------------- */
+const PORTRAIT = {
+  src: "/MyPhoto.png",
+  alt: "Sumit Deore, full-stack developer based in Pune",
+  width: 800,
+  height: 756,
+} as const;
+
+/* Hero copy. Alternatives for `headline` are noted in the branch report. */
+const HERO_COPY = {
+  eyebrow: "Hi, I am",
+  name: "Sumit Deore",
+  kicker: "Open to full-time roles",
+  headline: "Fresher full-stack developer in Pune, available to start now.",
+} as const;
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
-  const [progress, setProgress] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const reduce = useReducedMotion();
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) {
-      const timer = setTimeout(() => setIsLoading(false), 0);
-      return () => clearTimeout(timer);
-    }
-
-    const interval = setInterval(() => {
-      setProgress((p) => {
-        const next = p + (100 - p) * 0.12 + 0.5;
-        if (next >= 99.5) {
-          clearInterval(interval);
-          setTimeout(() => setIsLoading(false), 500); // Hold for 500ms after 100%
-          return 100;
-        }
-        return next;
-      });
-    }, 50);
-
-    return () => clearInterval(interval);
-  }, []);
+  // With reduced motion the elements start at their final state (`initial:
+  // false`) instead of animating in. The target is always supplied so nothing
+  // can be left at opacity 0.
+  const enter = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.85, delay, ease: EASE },
+  });
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-6 animate-fade-in"
+      className="hero-stage relative isolate w-full overflow-hidden"
     >
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.2 }}
-        className="pointer-events-none absolute inset-0 -z-[1] grid-bg [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_20%,transparent_80%)]"
-      />
+      {/* Warm full-bleed backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-backdrop absolute inset-0" />
+        <div className="hero-vignette absolute inset-0" />
+        <div className="hero-grain absolute inset-0" />
+      </div>
 
-      {/* Loading Screen Phase */}
-      <AnimatePresence>
-        {isLoading && (
-          <motion.div
-            exit={{
-              opacity: 0,
-              filter: "blur(10px)",
-              transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-            }}
-            className="fixed inset-0 z-[150] flex flex-col items-center justify-center bg-black"
-          >
-            {/* Welcome text */}
-            <motion.h2
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="font-display text-xl sm:text-3xl font-extrabold text-white text-center tracking-wider uppercase px-4 max-w-2xl"
-            >
-              Welcome to Sumit&apos;s Portfolio
-            </motion.h2>
-
-            {/* Progress Bar */}
-            <div className="mt-6 h-px w-40 overflow-hidden bg-white/10 rounded-full">
-              <motion.div
-                className="h-full bg-white"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-
-            {/* Progress Percentage */}
-            <span className="mt-3 font-mono text-[10px] text-muted">
-              {Math.min(100, Math.round(progress))}%
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Regular Hero Layout (Always in DOM for SSR & SEO) */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 py-24 lg:grid-cols-12 lg:py-0">
-        {/* Left Column: Text */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-start text-left lg:col-span-7"
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1560px] flex-col px-5 pb-8 pt-[76px] sm:px-10 sm:pb-14 sm:pt-[118px]">
+        <motion.p
+          {...enter(0.05)}
+          className="relative z-10 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--hero-ink-dim)] sm:text-[13px]"
         >
-          {/* Status Badge */}
-          <div className="flex items-center gap-2 mb-6 rounded-full border border-white/10 bg-white/[0.02] px-4 py-1.5 text-xs text-muted font-accent font-semibold tracking-wider uppercase">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Available for projects
-          </div>
+          <span aria-hidden="true" className="h-px w-7 bg-current opacity-40" />
+          {HERO_COPY.eyebrow}
+        </motion.p>
 
-          <h1 className="font-display text-[clamp(1.55rem,8.1vw,2.25rem)] font-extrabold uppercase leading-[0.95] text-white sm:text-5xl md:text-6xl tracking-tight">
-            Sumit Deore — <br />
-            Building <span className="text-gradient">AI</span> Products, <br />
-            & Intelligent <br />
-            <span className="text-gradient">Experiences</span>.
-          </h1>
+        {/* The name is one accessible heading; the giant lockup below is the
+            same words set as a graphic, so it is hidden from screen readers. */}
+        <h1 className="sr-only">
+          {HERO_COPY.name} — full-stack developer in Pune
+        </h1>
 
-          <p className="mt-7 max-w-xl text-balance text-base text-muted sm:text-lg">
-            {SITE.description}
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <MagneticButton href="#projects" variant="primary">
-              View Projects
-            </MagneticButton>
-            <MagneticButton href="#contact" variant="secondary">
-              Contact Me
-            </MagneticButton>
-            <MagneticButton href="/resume" variant="ghost">
-              Resume →
-            </MagneticButton>
-          </div>
-
-          {/* Terminal / HUD status info */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted">
-            <span className="text-white font-bold">&gt;_</span>
-            <span>sys_status:</span>
-            <span className="text-white bg-white/5 border border-white/10 px-2 py-0.5 rounded">active_now</span>
-            <span className="text-muted-2">|</span>
-            <span>loc:</span>
-            <span className="text-white">Pune, India</span>
-          </div>
+        <motion.div
+          {...enter(0.12)}
+          aria-hidden="true"
+          className="relative z-0 mt-2 w-full select-none sm:mt-3"
+        >
+          <NameLockup />
         </motion.div>
 
-        {/* Right Column: Photo (Shared Layout Element) */}
-        <div className="flex justify-center lg:col-span-5">
-          <motion.div
-            layoutId="hero-photo"
-            className="group relative z-10 w-full max-w-[440px] aspect-[4/5] sm:max-w-[480px] overflow-hidden rounded-3xl bg-black"
-          >
+        {/* Portrait: in flow on phones so it can never cover the buttons,
+            pinned behind the name on larger screens. */}
+        <div className="relative mx-auto -mt-[16%] w-[64%] max-w-[280px] sm:absolute sm:bottom-[4%] sm:left-1/2 sm:mt-0 sm:w-[36%] sm:max-w-[500px] sm:-translate-x-1/2">
+          <div className="hero-portrait relative aspect-[4/5] w-full">
             <Image
-              src="/MyPhoto.png"
-              alt="Sumit Deore | Software Engineer & Full Stack Developer"
+              src={PORTRAIT.src}
+              alt={PORTRAIT.alt}
               fill
               priority
-              sizes="(max-w-768px) 100vw, 480px"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes="(max-width: 640px) 70vw, 540px"
+              className="object-cover object-top"
             />
+            <div aria-hidden="true" className="hero-portrait-shade absolute inset-0" />
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-auto pt-6 sm:max-w-[470px] sm:pt-0">
+          <motion.p
+            {...enter(0.3)}
+            className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--hero-ink-dim)]"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-ember)]"
+            />
+            {HERO_COPY.kicker}
+          </motion.p>
+
+          <motion.h2
+            {...enter(0.36)}
+            className="mt-4 font-accent text-[clamp(1.5rem,2.3vw,2.05rem)] font-semibold leading-[1.15] text-[var(--hero-ink)] text-balance"
+          >
+            {HERO_COPY.headline}
+          </motion.h2>
+
+          <motion.div
+            {...enter(0.44)}
+            className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4"
+          >
+            <a
+              href="#projects"
+              data-cursor="button"
+              className="hero-cta focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition-shadow duration-300 sm:px-6 sm:py-3.5 sm:text-sm"
+            >
+              View Projects
+              <ArrowUpRight size={16} strokeWidth={2.5} aria-hidden="true" />
+            </a>
+
+            <a
+              href={`mailto:${SITE.email}`}
+              data-cursor="button"
+              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15 sm:px-6 sm:py-3.5 sm:text-sm"
+            >
+              <Mail size={16} aria-hidden="true" />
+              Email Me
+            </a>
+
+            <a
+              href="/resume"
+              data-cursor="link"
+              className="focus-ring inline-flex items-center gap-1.5 rounded px-1 py-2.5 text-xs font-semibold sm:py-3.5 sm:text-sm text-[var(--hero-ink-dim)] underline-offset-4 transition-colors hover:text-[var(--hero-ink)] hover:underline"
+            >
+              Resume
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </motion.div>
         </div>
       </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
-        className="absolute bottom-10 flex flex-col items-center gap-2 text-muted"
+        {...enter(0.9)}
+        className="pointer-events-none absolute bottom-8 right-10 z-10 hidden items-center gap-2 text-[var(--hero-ink-dim)] lg:flex"
       >
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+        <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+        <motion.span
+          animate={reduce ? undefined : { y: [0, 6, 0] }}
+          transition={
+            reduce
+              ? undefined
+              : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }
+          }
         >
-          <ArrowDown size={16} />
-        </motion.div>
+          <ArrowDown size={14} aria-hidden="true" />
+        </motion.span>
       </motion.div>
     </section>
+  );
+}
+
+/**
+ * The name as a graphic lockup.
+ *
+ * Each line is an SVG whose viewBox is set to the exact width of the text in
+ * Anton, so the name fills the container at every viewport and can never clip.
+ * `textLength` pins the total advance too, so the fallback font also fits.
+ * Anton metrics: cap height 0.8594em, "SUMIT DEORE" 4.8169em, "SUMIT" 2.3032em,
+ * "DEORE" 2.2793em.
+ */
+function NameLockup() {
+  return (
+    <>
+      {/* Desktop / tablet: one line across the full width */}
+      <svg
+        viewBox="0 0 963.4 175"
+        className="hero-name hidden w-full sm:block"
+        role="presentation"
+        focusable="false"
+      >
+        <text x="0" y="172" fontSize="200" textLength="963.4" lengthAdjust="spacing">
+          SUMIT DEORE
+        </text>
+      </svg>
+
+      {/* Phones: two stacked lines, same full-bleed feel, nothing clipped */}
+      <svg
+        viewBox="0 0 1000 782"
+        className="hero-name block w-full sm:hidden"
+        role="presentation"
+        focusable="false"
+      >
+        <text x="0" y="373" fontSize="434" textLength="1000" lengthAdjust="spacing">
+          SUMIT
+        </text>
+        <text x="0" y="773" fontSize="434" textLength="1000" lengthAdjust="spacing">
+          DEORE
+        </text>
+      </svg>
+    </>
   );
 }
