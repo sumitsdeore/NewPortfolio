@@ -92,7 +92,7 @@ export function Hero() {
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
             pinned to the bottom on larger screens, in front of the name. */}
-        <div className="relative z-10 mx-auto -mt-[10%] w-[52%] max-w-[220px] sm:absolute sm:bottom-0 sm:left-[55%] sm:mx-0 sm:mt-0 sm:h-[86svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
+        <div className="relative z-10 mx-auto -mt-[10%] w-[52%] max-w-[220px] sm:absolute sm:bottom-0 sm:left-[58%] xl:left-[55%] sm:mx-0 sm:mt-0 sm:h-[80svh] xl:h-[86svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
           <div className="hero-portrait relative aspect-[10/11] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]">
             <Image
               src={PORTRAIT.src}
@@ -105,7 +105,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative z-20 mt-auto pt-3 sm:max-w-[520px] sm:pt-0">
+        <div className="relative z-20 mt-auto pt-3 sm:max-w-[400px] sm:pt-0 xl:max-w-[520px]">
           <motion.p
             {...enter(0.3)}
             className="inline-flex items-center gap-2 rounded-full border border-[var(--hero-amber)]/35 bg-[var(--hero-amber)]/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--hero-ink)] sm:text-[11px]"

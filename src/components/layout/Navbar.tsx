@@ -91,7 +91,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
           </span>
           {isHero ? (
             <span
-              className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--hero-ink-dim)] md:block"
+              className="hidden whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--hero-ink-dim)] xl:block"
             >
               <span aria-hidden="true" className="mr-2 opacity-40">
                 //
@@ -145,12 +145,12 @@ export function Navbar({ variant = "default" }: NavbarProps) {
             <Link
               href="/resume"
               data-cursor="button"
-              className="hero-outline-amber focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors"
+              className="hero-outline-amber focus-ring inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors"
             >
               Resume
               <ArrowUpRight size={13} strokeWidth={2.5} aria-hidden="true" />
             </Link>
-            <span className="hero-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--hero-ink)] lg:inline-flex">
+            <span className="hero-pill inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--hero-ink)]">
               <span
                 aria-hidden="true"
                 className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]"
