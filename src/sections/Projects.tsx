@@ -18,11 +18,9 @@ function ProjectCard({
   onOpen: () => void;
 }) {
   return (
-    <motion.button
-      onClick={onOpen}
-      data-cursor="button"
+    <motion.article
       whileHover="hover"
-      className="group relative glass flex min-h-[380px] w-full flex-col justify-end overflow-hidden rounded-3xl p-8 text-left sm:h-[440px] sm:w-[520px] sm:shrink-0 sm:snap-start"
+      className="group relative glass flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-3xl p-8 text-left sm:h-[470px] sm:w-[520px] sm:shrink-0 sm:snap-start"
     >
       <motion.div
         variants={{ hover: { scale: 1.06 } }}
@@ -43,10 +41,12 @@ function ProjectCard({
 
       <span className="eyebrow">{project.year}</span>
       <h3 className="mt-3 font-display text-3xl text-white">{project.title}</h3>
-      <p className="mt-3 max-w-sm text-sm text-muted">{project.description}</p>
+      <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+        {project.summary}
+      </p>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        {project.tech.slice(0, 4).map((t) => (
+      <div className="mt-5 flex flex-wrap gap-2">
+        {project.tech.map((t) => (
           <span
             key={t}
             className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[11px] text-muted"
@@ -56,13 +56,38 @@ function ProjectCard({
         ))}
       </div>
 
-      <div className="mt-6 flex items-center gap-2 text-sm font-medium text-white">
-        View case study
-        <motion.span variants={{ hover: { x: 4, y: -4 } }}>
-          <ArrowUpRight size={16} />
-        </motion.span>
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        {project.links.live && (
+          <a
+            href={project.links.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="button"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-transform hover:scale-[1.03] focus-ring"
+          >
+            Live site <ArrowUpRight size={13} />
+          </a>
+        )}
+        {project.links.github && (
+          <a
+            href={project.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="button"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/30 focus-ring"
+          >
+            <FaGithub size={13} /> GitHub
+          </a>
+        )}
+        <button
+          onClick={onOpen}
+          data-cursor="button"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted transition-colors hover:text-white focus-ring"
+        >
+          Case study <ArrowUpRight size={13} />
+        </button>
       </div>
-    </motion.button>
+    </motion.article>
   );
 }
 
@@ -138,6 +163,17 @@ function ProjectModal({
           >
             View full case study <ArrowUpRight size={15} />
           </Link>
+          {project.links.live && (
+            <a
+              href={project.links.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="button"
+              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-white focus-ring hover:border-white/25"
+            >
+              Live site <ArrowUpRight size={14} />
+            </a>
+          )}
           {project.links.github && (
             <a
               href={project.links.github}

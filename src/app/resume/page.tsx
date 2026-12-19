@@ -121,7 +121,7 @@ export default function ResumePage() {
                 Sumit Deore
               </h1>
               <p className="text-muted text-sm sm:text-base mt-2 font-medium">
-                AI Product Engineer & Frontend Developer
+                Full-Stack Developer
               </p>
             </div>
 

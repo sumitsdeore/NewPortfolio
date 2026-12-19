@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Sumit Deore",
-  role: "Full-Stack & AI Software Engineer",
+  role: "Full-Stack Developer",
   tagline: "Building AI Products, Modern Web Apps, and Intelligent Experiences.",
   description:
     "I build full-stack applications, AI-powered tools, and scalable digital experiences that combine design with engineering.",
@@ -21,9 +21,3 @@ export const SITE = {
     { label: "Contact", href: "#contact" },
   ],
 };
-
-export const STATS = [
-  { label: "Projects Built", value: 18, suffix: "+" },
-  { label: "Years Learning", value: 4, suffix: "+" },
-  { label: "Technologies", value: 26, suffix: "+" },
-];

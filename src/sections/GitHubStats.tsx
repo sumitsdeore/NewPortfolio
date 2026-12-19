@@ -99,7 +99,7 @@ export function GitHubStats() {
                     {user.name || GITHUB_USERNAME}
                   </h3>
                   <p className="text-xs text-muted mt-1 max-w-md">
-                    {user.bio || "AI Developer and Software Engineer."}
+                    {user.bio || "Full-Stack Developer."}
                   </p>
                   <span className="inline-block mt-2 text-[10px] font-mono text-muted bg-white/5 border border-white/10 px-2 py-0.5 rounded">
                     {user.public_repos} Public Repositories

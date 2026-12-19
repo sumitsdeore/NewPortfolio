@@ -25,7 +25,7 @@ import { SITE } from "@/data/site";
 --------------------------------------------------------------------------- */
 const PORTRAIT = {
   src: "/hero-portrait.png",
-  alt: "Sumit Deore, full-stack developer based in Pune",
+  alt: "Sumit Deore, Full-Stack Developer based in Pune",
   width: 800,
   height: 756,
 } as const;
@@ -76,7 +76,7 @@ export function Hero() {
         {/* The name is one accessible heading; the giant lockup below is the
             same words set as a graphic, so it is hidden from screen readers. */}
         <h1 className="sr-only">
-          {HERO_COPY.name} — full-stack developer in Pune
+          {HERO_COPY.name} — Full-Stack Developer in Pune
         </h1>
 
         <motion.div

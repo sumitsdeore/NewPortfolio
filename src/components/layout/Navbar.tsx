@@ -77,14 +77,31 @@ export function Navbar({ variant = "default" }: NavbarProps) {
         <a
           href="#home"
           data-cursor="link"
-          className={
-            isHero
-              ? "hero-name rounded text-[13px] uppercase tracking-[0.14em] text-[var(--hero-ink)] focus-ring"
-              : "font-display text-sm font-semibold tracking-tight text-white focus-ring rounded"
-          }
+          className="flex items-center gap-2.5 rounded focus-ring"
         >
-          {SITE.name}
-          {!isHero && <span className="text-blue">.</span>}
+          <span
+            className={
+              isHero
+                ? "hero-name text-[13px] uppercase tracking-[0.14em] text-[var(--hero-ink)]"
+                : "font-display text-sm font-semibold tracking-tight text-white"
+            }
+          >
+            {SITE.name}
+            {!isHero && <span className="text-blue">.</span>}
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-3 w-px bg-current opacity-20 md:block"
+          />
+          <span
+            className={
+              isHero
+                ? "hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--hero-ink-dim)] md:block"
+                : "hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted md:block"
+            }
+          >
+            {SITE.role}
+          </span>
         </a>
 
         <ul className={isHero ? "hidden items-center gap-1 md:flex" : "hidden items-center gap-7 md:flex"}>
@@ -145,6 +162,12 @@ export function Navbar({ variant = "default" }: NavbarProps) {
           animate={{ opacity: 1, y: 0 }}
           className="glass absolute top-20 w-[92%] max-w-4xl rounded-3xl p-6 md:hidden"
         >
+          <div className="mb-5 border-b border-white/10 pb-4">
+            <p className="font-display text-sm text-white">{SITE.name}</p>
+            <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+              {SITE.role}
+            </p>
+          </div>
           <ul className="flex flex-col gap-4">
             {SITE.nav.map((item) => (
               <li key={item.href}>

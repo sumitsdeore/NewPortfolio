@@ -10,14 +10,12 @@ import { Tools } from "@/sections/Tools";
 import { Projects } from "@/sections/Projects";
 import { Experience } from "@/sections/Experience";
 import { AISection } from "@/sections/AISection";
-import { Stats } from "@/sections/Stats";
 import { GitHubStats } from "@/sections/GitHubStats";
 import { Contact } from "@/sections/Contact";
 
 export const metadata: Metadata = {
-  title: "Sumit Deore | Software Engineer | Full Stack Developer",
   description:
-    "Official portfolio of Sumit Deore. Software Engineer specializing in React, Next.js, TypeScript, AI-powered applications, VS Code extensions, and full-stack web development. Explore projects including AEGIS and SkillIssue.",
+    "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
   alternates: {
     canonical: "https://sumitsdeore.vercel.app",
   },
@@ -47,7 +45,6 @@ export default function Home() {
       <main className="relative overflow-hidden">
         <Hero />
         <Projects />
-        <Stats />
         <About />
         <Skills />
         <Concepts />

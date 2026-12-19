@@ -39,24 +39,24 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://sumitsdeore.vercel.app"),
   title: {
-    default: "Sumit Deore | Software Engineer | Full Stack Developer",
+    default: "Sumit Deore — Full-Stack Developer, Pune",
     template: "%s | Sumit Deore",
   },
   description:
-    "Official portfolio of Sumit Deore. Software Engineer specializing in React, Next.js, TypeScript, AI-powered applications, VS Code extensions, and full-stack web development. Explore projects including AEGIS and SkillIssue.",
+    "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
   keywords: [
     "Sumit Deore",
     "Sumit S Deore",
     "Sumit Deore Developer",
     "Sumit Deore Portfolio",
-    "Sumit Deore Software Engineer",
+    "Sumit Deore Pune",
     "Sumit Deore GitHub",
-    "Full Stack Developer",
-    "Frontend Developer",
+    "Full-Stack Developer",
     "React Developer",
     "Next.js Developer",
-    "AI Developer",
-    "Software Engineering",
+    "TypeScript",
+    "Java",
+    "Spring Boot",
     "VS Code Extensions",
     "Web Development",
   ],
@@ -65,28 +65,28 @@ export const metadata: Metadata = {
   publisher: "Sumit Deore",
   category: "technology",
   openGraph: {
-    title: "Sumit Deore | Software Engineer | Full Stack Developer",
+    title: "Sumit Deore — Full-Stack Developer, Pune",
     description:
-      "Official portfolio of Sumit Deore. Software Engineer specializing in React, Next.js, TypeScript, AI-powered applications, VS Code extensions, and full-stack web development. Explore projects including AEGIS and SkillIssue.",
+      "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
     url: "https://sumitsdeore.vercel.app",
     siteName: "Sumit Deore Portfolio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://sumitsdeore.vercel.app/icon.png",
-        width: 512,
-        height: 512,
-        alt: "Sumit Deore Portfolio Icon",
+        url: "https://sumitsdeore.vercel.app/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Sumit Deore, Full-Stack Developer in Pune",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sumit Deore | Software Engineer | Full Stack Developer",
+    title: "Sumit Deore — Full-Stack Developer, Pune",
     description:
-      "Official portfolio of Sumit Deore. Software Engineer specializing in React, Next.js, TypeScript, AI-powered applications, VS Code extensions, and full-stack web development. Explore projects including AEGIS and SkillIssue.",
-    images: ["https://sumitsdeore.vercel.app/icon.png"],
+      "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
+    images: ["https://sumitsdeore.vercel.app/og.png"],
   },
   alternates: {
     canonical: "https://sumitsdeore.vercel.app",
@@ -107,10 +107,10 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://sumitsdeore.vercel.app/#person",
       "name": "Sumit Deore",
-      "jobTitle": ["Software Engineer", "Frontend Developer", "Full Stack Developer"],
+      "jobTitle": "Full-Stack Developer",
       "url": "https://sumitsdeore.vercel.app",
       "image": "https://sumitsdeore.vercel.app/MyPhoto.png",
-      "description": "Official portfolio of Sumit Deore. Software Engineer specializing in React, Next.js, TypeScript, AI-powered applications, VS Code extensions, and full-stack web development.",
+      "description": "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
       "sameAs": [
         "https://github.com/sumitsdeore",
         "https://www.linkedin.com/in/sumitsdeore/"
@@ -143,8 +143,8 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://sumitsdeore.vercel.app/#website",
       "url": "https://sumitsdeore.vercel.app",
-      "name": "Sumit Deore | Software Engineer & AI Developer Portfolio",
-      "description": "Official portfolio of Sumit Deore. Software Engineer specializing in React, Next.js, TypeScript, AI-powered applications, VS Code extensions, and full-stack web development.",
+      "name": "Sumit Deore Portfolio",
+      "description": "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
       "publisher": {
         "@id": "https://sumitsdeore.vercel.app/#organization"
       }

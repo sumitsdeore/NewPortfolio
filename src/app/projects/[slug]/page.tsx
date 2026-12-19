@@ -197,9 +197,9 @@ export default async function ProjectPage({ params }: Props) {
               </a>
             )}
 
-            {project.links.demo && (
+            {project.links.live && (
               <a
-                href={project.links.demo}
+                href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="button"
