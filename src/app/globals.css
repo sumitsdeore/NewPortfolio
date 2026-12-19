@@ -226,28 +226,28 @@ strong, b, .text-highlight {
   mix-blend-mode: screen;
   /* Lifting contrast clips the studio-black background to true black, so
      `screen` contributes nothing where the photo meets the gradient. */
-  filter: saturate(1.06) contrast(1.16) brightness(0.99);
+  filter: saturate(1.04) contrast(1.06) brightness(1.14);
   /* One radial mask feathers all four edges: opaque across the face, fading
      before the sides and the bottom so the photo dissolves into the gradient.
      No mask-composite needed, so it behaves the same in every engine. */
   -webkit-mask-image: radial-gradient(
-    70% 62% at 50% 30%,
+    72% 62% at 50% 32%,
     #fff 34%,
-    rgba(255, 255, 255, 0.62) 58%,
-    rgba(255, 255, 255, 0.22) 78%,
+    rgba(255, 255, 255, 0.68) 58%,
+    rgba(255, 255, 255, 0.24) 78%,
     transparent 92%
   );
   mask-image: radial-gradient(
-    70% 62% at 50% 30%,
+    72% 62% at 50% 32%,
     #fff 34%,
-    rgba(255, 255, 255, 0.62) 58%,
-    rgba(255, 255, 255, 0.22) 78%,
+    rgba(255, 255, 255, 0.68) 58%,
+    rgba(255, 255, 255, 0.24) 78%,
     transparent 92%
   );
 }
 
 .hero-portrait-shade {
-  background-image: radial-gradient(72% 66% at 50% 33%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.55) 82%, rgba(0, 0, 0, 0.8) 100%);
+  background-image: radial-gradient(76% 70% at 50% 34%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.4) 84%, rgba(0, 0, 0, 0.62) 100%);
   mix-blend-mode: multiply;
 }
 

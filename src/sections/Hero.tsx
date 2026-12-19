@@ -15,12 +15,17 @@ import { SITE } from "@/data/site";
        that ratio — the frame crops to 4:5 around the centre).
      • Head-and-shoulders, subject centred, eyes around 38–42% from the top,
        shoulders running off the bottom edge.
-     • Near-black background. The photo is blended with `mix-blend-mode: screen`
-       and feathered with a mask, so a black backdrop vanishes into the warm
-       gradient. A light or busy background will read as a grey haze.
+     • Near-black background. The hero blends the photo with
+       `mix-blend-mode: screen`, so a pure-black background contributes nothing
+       and the frame edge disappears.
+     • After replacing the file, regenerate the processed copy the hero
+       actually renders: `python3 scripts/prepare-hero-portrait.py`
+       (public/MyPhoto.png -> public/hero-portrait.png, needs Pillow). That
+       script clamps the studio background to true black with a soft luminance
+       ramp; skip it and the photo's rectangular frame shows up as a panel.
 --------------------------------------------------------------------------- */
 const PORTRAIT = {
-  src: "/MyPhoto.png",
+  src: "/hero-portrait.png",
   alt: "Sumit Deore, full-stack developer based in Pune",
   width: 800,
   height: 756,
@@ -84,8 +89,11 @@ export function Hero() {
         </motion.div>
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
-            pinned behind the name on larger screens. */}
-        <div className="relative mx-auto -mt-[16%] w-[64%] max-w-[280px] sm:absolute sm:bottom-[4%] sm:left-1/2 sm:mt-0 sm:w-[36%] sm:max-w-[500px] sm:-translate-x-1/2">
+            pinned behind the name on larger screens. Centred with auto margins
+            rather than a translate: a transform here would create a stacking
+            context and stop `mix-blend-mode` on the photo from reaching the
+            hero backdrop. */}
+        <div className="relative mx-auto -mt-[16%] w-[64%] max-w-[280px] sm:absolute sm:bottom-[2%] sm:left-0 sm:right-0 sm:mt-0 sm:w-[42%] sm:max-w-[560px]">
           <div className="hero-portrait relative aspect-[4/5] w-full">
             <Image
               src={PORTRAIT.src}
