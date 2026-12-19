@@ -102,7 +102,7 @@ export default function ResumePage() {
 
           <a
             href="/resume.pdf"
-            download
+            download="Sumit-Deore-Resume.pdf"
             className="group flex items-center gap-2 rounded-full border border-white/10 bg-white text-black px-5 py-2 text-xs font-semibold hover:bg-white/90 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)]"
           >
             <Download size={14} />

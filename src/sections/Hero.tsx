@@ -157,7 +157,8 @@ export function Hero() {
             </a>
 
             <a
-              href="/resume"
+              href="/resume.pdf"
+              download="Sumit-Deore-Resume.pdf"
               data-cursor="button"
               className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15 sm:px-5 sm:py-3 sm:text-[13px]"
             >
