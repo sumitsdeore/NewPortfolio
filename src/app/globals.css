@@ -278,21 +278,38 @@ strong, b, .text-highlight {
   box-shadow: 0 16px 38px -12px rgba(255, 138, 61, 0.85);
 }
 
-
 /* ---------------------------------------------------------------------------
    Hero entry choreography
-   One pass on load, in reading order: nav pill, then the giant name, then the
-   portrait rising into place, then the copy block and the buttons. Everything
-   moves on transform + opacity only, so nothing reflows and nothing shifts.
+   His brief: the name types out one letter at a time, then the portrait
+   arrives, then everything else appears. The nav pill never animates — it is
+   the frame of the page.
 
-   Delays are set per element with `--enter-delay` from the markup. The whole
-   sequence lands inside ~0.95s: the last element starts at 520ms and runs for
-   420ms. No bounce, no overshoot, one long ease-out curve.
+   Every character is its own <tspan> in its final position, so only opacity
+   moves and the wordmark can never reflow. The portrait keeps full opacity and
+   animates transform only, so the largest paint is not pushed out behind the
+   typing. Everything after the portrait shares one delay and one duration, so
+   it reads as one group arriving.
+
+   Delays are set from the markup: `--i` per character, `--enter-delay` and
+   `--enter-dur` per block, and the caret's own `--caret-*` vars. It is all CSS,
+   so the first character starts on first paint with no hydration wait and
+   nothing flashes.
 
    Reduced motion: the block at the bottom of this file switches every one of
-   these off and leaves the element at its final state, so a visitor with the
-   setting on sees the finished hero immediately, not a blank stage.
+   these off and leaves the hero at its finished state, so a visitor with the
+   setting on sees the whole page immediately, not a blank stage.
 --------------------------------------------------------------------------- */
+
+/* A character comes up as ink does: quick and plain. */
+@keyframes hero-char-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes hero-enter-rise {
   from {
     opacity: 0;
@@ -301,19 +318,6 @@ strong, b, .text-highlight {
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-/* The name is a wide SVG lockup; it lifts a shorter distance and grows a hair
-   so it settles rather than slides. */
-@keyframes hero-enter-name {
-  from {
-    opacity: 0;
-    transform: translate3d(0, var(--enter-y, 14px), 0) scale(0.994);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -329,8 +333,87 @@ strong, b, .text-highlight {
   }
 }
 
+/* Caret: one jump per character, then a short fade as the last letter lands.
+   The step keyframes are per lockup because the two SVGs use different
+   coordinate scales; the jump positions come in as --x1 … --xN. */
+@keyframes hero-caret-step-wide {
+  0% {
+    transform: translateX(0);
+  }
+  8.333% {
+    transform: translateX(var(--x1, 0px));
+  }
+  16.667% {
+    transform: translateX(var(--x2, 0px));
+  }
+  25% {
+    transform: translateX(var(--x3, 0px));
+  }
+  33.333% {
+    transform: translateX(var(--x4, 0px));
+  }
+  41.667% {
+    transform: translateX(var(--x5, 0px));
+  }
+  50% {
+    transform: translateX(var(--x6, 0px));
+  }
+  58.333% {
+    transform: translateX(var(--x7, 0px));
+  }
+  66.667% {
+    transform: translateX(var(--x8, 0px));
+  }
+  75% {
+    transform: translateX(var(--x9, 0px));
+  }
+  83.333% {
+    transform: translateX(var(--x10, 0px));
+  }
+  100% {
+    transform: translateX(var(--x10, 0px));
+  }
+}
+
+@keyframes hero-caret-step-narrow {
+  0% {
+    transform: translateX(0);
+  }
+  16.667% {
+    transform: translateX(var(--x1, 0px));
+  }
+  33.333% {
+    transform: translateX(var(--x2, 0px));
+  }
+  50% {
+    transform: translateX(var(--x3, 0px));
+  }
+  66.667% {
+    transform: translateX(var(--x4, 0px));
+  }
+  100% {
+    transform: translateX(var(--x4, 0px));
+  }
+}
+
+@keyframes hero-caret-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.hero-char {
+  animation-name: hero-char-in;
+  animation-duration: 80ms;
+  animation-timing-function: linear;
+  animation-delay: calc(var(--i, 0) * 60ms);
+  animation-fill-mode: both;
+}
+
 .enter-rise,
-.enter-name,
 .enter-portrait {
   animation-duration: var(--enter-dur, 460ms);
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -342,21 +425,40 @@ strong, b, .text-highlight {
   animation-name: hero-enter-rise;
 }
 
-.enter-name {
-  animation-name: hero-enter-name;
-}
-
 .enter-portrait {
   animation-name: hero-enter-portrait;
   transform-origin: 50% 100%;
 }
 
+.hero-caret {
+  fill: #fff6ec;
+  fill-opacity: 0.4;
+  animation-duration: var(--caret-step, 720ms), 90ms;
+  animation-delay: var(--caret-start, 0ms), var(--caret-fade-at, 600ms);
+  animation-timing-function: step-end, linear;
+  animation-fill-mode: both, both;
+}
+
+.hero-caret-wide {
+  animation-name: hero-caret-step-wide, hero-caret-fade;
+}
+
+.hero-caret-narrow {
+  animation-name: hero-caret-step-narrow, hero-caret-fade;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enter-rise,
-  .enter-name,
-  .enter-portrait {
+  .enter-portrait,
+  .hero-char {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  /* No typing, no caret: the finished wordmark, nothing blinking. */
+  .hero-caret {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

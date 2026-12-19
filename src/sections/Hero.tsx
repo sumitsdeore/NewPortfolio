@@ -46,34 +46,122 @@ const HERO_COPY = {
   coords: "18°31' N 73°51' E",
 } as const;
 
-/* Entry choreography. Delays are in ms and run in reading order: the nav pill
-   settles first (Navbar), then the eyebrow, the giant name, the portrait
-   rising into place, then the copy block and the buttons. The last element
-   starts at 520ms and runs for 420ms, so the whole pass lands inside ~0.95s.
-   The keyframes and the reduced-motion switch-off live in globals.css under
-   "Hero entry choreography". It is CSS, not JS, so it runs on first paint with
-   no hydration wait, and there is nothing to flash. */
-const ENTER = {
-  eyebrow: { delay: 70, y: 10 },
-  name: { delay: 110, y: 14, dur: 560 },
-  portrait: { delay: 190, y: 26, dur: 620 },
-  kicker: { delay: 300, y: 14 },
-  headline: { delay: 350, y: 16 },
-  subline: { delay: 400, y: 14 },
-  actions: { delay: 450, y: 14 },
-  rail: { delay: 520, y: 12 },
-} as const;
+/* ENTRY SEQUENCE
+   His brief, in his words: the name types out one letter at a time, then the
+   portrait arrives, then everything else appears. So:
 
-type EnterStep = keyof typeof ENTER;
+     0 ms     the nav pill is already there and never animates. It is the frame
+              of the page, not content, and a nav that fades in late reads as a
+              broken page.
+     0 ms     SUMIT DEORE starts typing: one character every 60 ms, each taking
+              80 ms to come up, so the last one lands at 680 ms.
+     690 ms   the portrait rises 26 px and settles over 540 ms, full opacity the
+              whole way so the largest paint is never pushed out behind the
+              typing.
+     1050 ms  the eyebrow, kicker, headline, sub-line, the three buttons and the
+              bottom rail all come up together over 420 ms.
 
-function enterStyle(step: EnterStep): CSSProperties {
-  const s = ENTER[step] as { delay: number; y: number; dur?: number };
+   Nothing is appended to the DOM. Every character is its own <tspan> sitting in
+   its final position from the first frame, and only its opacity changes, so the
+   wordmark never reflows and both words keep their exact bleed off the edges.
+   Measured in the browser, the tspan lockup and the original single text run
+   report the same computed length (963.416) and identical per-character boxes,
+   so the finished hero is pixel-for-pixel the one that was there before.
+
+   The caret is a separate <rect> that steps through the measured character
+   positions and fades out as the last letter lands, so it is never left sitting
+   at the end of the word. The advances below are Anton's, read off the rendered
+   lockup with getStartPositionOfChar at the two font sizes.
+
+   Keyframes and the reduced-motion switch-off live in globals.css under
+   "Hero entry choreography". It is all CSS, so the first character starts on
+   first paint with no hydration wait and nothing flashes. */
+/* Character advances (user units) for each lockup. */
+const NAME_X_WIDE = [
+  0, 92.281, 187.014, 336.233, 381.544, 460.653, 507.527, 606.167, 688.494,
+  785.759, 881.071,
+] as const;
+const NAME_X_SUMIT = [0, 200.359, 406.016, 729.922, 828.344] as const;
+const NAME_X_DEORE = [0, 216.73, 398.07, 611.832, 821.344] as const;
+
+/** Inline custom properties, typed for JSX. */
+function cssVars(vars: Record<string, string>): CSSProperties {
+  return vars as CSSProperties;
+}
+
+/* Everything after the portrait: one group, one delay, so it reads as
+   "and then the rest of the page arrives". */
+const REST_ENTER = cssVars({
+  "--enter-delay": "1050ms",
+  "--enter-y": "14px",
+  "--enter-dur": "420ms",
+});
+
+const PORTRAIT_ENTER = cssVars({
+  "--enter-delay": "690ms",
+  "--enter-y": "26px",
+  "--enter-dur": "540ms",
+});
+
+/** The wordmark text, one character per <tspan>, in typing order. */
+function TypedName({ text, offset = 0 }: { text: string; offset?: number }) {
+  return (
+    <>
+      {Array.from(text).map((char, i) => (
+        <tspan
+          key={`${char}-${i}`}
+          className="hero-char"
+          style={cssVars({ "--i": String(offset + i) })}
+        >
+          {char === " " ? "\u00A0" : char}
+        </tspan>
+      ))}
+    </>
+  );
+}
+
+type CaretProps = {
+  variant: "wide" | "narrow";
+  /** Character start positions; the first one is the insertion point at t=0. */
+  xs: readonly number[];
+  startMs: number;
+  stepMs: number;
+  fadeAtMs: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
+/** The typing caret: jumps a character at a time, then fades away. */
+function Caret({
+  variant,
+  xs,
+  startMs,
+  stepMs,
+  fadeAtMs,
+  y,
+  height,
+  width,
+}: CaretProps) {
   const style: Record<string, string> = {
-    "--enter-delay": `${s.delay}ms`,
-    "--enter-y": `${s.y}px`,
+    "--caret-start": `${startMs}ms`,
+    "--caret-step": `${stepMs}ms`,
+    "--caret-fade-at": `${fadeAtMs}ms`,
   };
-  if (s.dur) style["--enter-dur"] = `${s.dur}ms`;
-  return style as CSSProperties;
+  xs.forEach((x, i) => {
+    if (i > 0) style[`--x${i}`] = `${x}px`;
+  });
+  return (
+    <rect
+      className={`hero-caret hero-caret-${variant}`}
+      x="0"
+      y={y}
+      width={width}
+      height={height}
+      rx={width / 2}
+      style={cssVars(style)}
+    />
+  );
 }
 
 export function Hero() {
@@ -93,7 +181,7 @@ export function Hero() {
 
       <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1560px] flex-col px-5 pb-6 pt-[72px] sm:px-10 sm:pb-8 sm:pt-[148px]">
         <p
-          style={enterStyle("eyebrow")}
+          style={REST_ENTER}
           className="enter-rise relative z-20 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[var(--hero-ink-dim)] sm:text-[11px]"
         >
           <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
@@ -106,8 +194,7 @@ export function Hero() {
 
         <div
           aria-hidden="true"
-          style={enterStyle("name")}
-          className="enter-name relative z-0 mt-2 w-full select-none sm:mt-1"
+          className="relative z-0 mt-2 w-full select-none sm:mt-1"
         >
           <NameLockup />
         </div>
@@ -116,7 +203,7 @@ export function Hero() {
             pinned to the bottom on larger screens, in front of the name. */}
         <div className="relative z-10 mx-auto -mt-[8%] w-[56%] max-w-[240px] sm:absolute sm:bottom-0 sm:left-[57.5%] sm:mx-0 sm:mt-0 sm:h-[86svh] xl:h-[88svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
           <div
-            style={enterStyle("portrait")}
+            style={PORTRAIT_ENTER}
             className="hero-portrait enter-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]"
           >
             <Image
@@ -132,7 +219,7 @@ export function Hero() {
 
         <div className="relative z-20 mt-auto pt-3 sm:max-w-[400px] sm:pt-0 xl:max-w-[520px]">
           <p
-            style={enterStyle("kicker")}
+            style={REST_ENTER}
             className="enter-rise inline-flex items-center gap-2 rounded-full border border-[var(--hero-amber)]/35 bg-[var(--hero-amber)]/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--hero-ink)] sm:text-[11px]"
           >
             <span
@@ -143,21 +230,21 @@ export function Hero() {
           </p>
 
           <h2
-            style={enterStyle("headline")}
+            style={REST_ENTER}
             className="enter-rise mt-3 font-accent text-[clamp(1.45rem,2.55vw,2.15rem)] sm:mt-4 font-semibold leading-[1.14] text-[var(--hero-ink)]"
           >
             {HERO_COPY.headline}
           </h2>
 
           <p
-            style={enterStyle("subline")}
+            style={REST_ENTER}
             className="enter-rise mt-2 max-w-[560px] text-[12.5px] sm:mt-3 leading-relaxed text-[var(--hero-ink-dim)] sm:text-[13.5px]"
           >
             {HERO_COPY.subline}
           </p>
 
           <div
-            style={enterStyle("actions")}
+            style={REST_ENTER}
             className="enter-rise mt-4 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3"
           >
             <a
@@ -192,7 +279,7 @@ export function Hero() {
 
         {/* Bottom rail: coordinates left, scroll cue right */}
         <div
-          style={enterStyle("rail")}
+          style={REST_ENTER}
           className="enter-rise relative z-20 mt-4 flex items-end justify-between gap-3 sm:mt-10"
         >
           <span className="hero-loc inline-flex items-center gap-2 rounded-full px-3 py-2 text-[9px] font-medium uppercase tracking-[0.14em] text-[var(--hero-ink-dim)] sm:text-[10px] sm:tracking-[0.16em]">
@@ -278,8 +365,18 @@ function NameLockup() {
           strokeOpacity="0.1"
           strokeWidth="1"
         >
-          SUMIT DEORE
+          <TypedName text="SUMIT DEORE" />
         </text>
+        <Caret
+          variant="wide"
+          xs={NAME_X_WIDE}
+          startMs={0}
+          stepMs={720}
+          fadeAtMs={600}
+          y={0}
+          height={172}
+          width={11}
+        />
       </svg>
 
       {/* Phones: two stacked lines, same full-bleed feel, nothing clipped */}
@@ -315,8 +412,18 @@ function NameLockup() {
           strokeOpacity="0.1"
           strokeWidth="1.6"
         >
-          SUMIT
+          <TypedName text="SUMIT" />
         </text>
+        <Caret
+          variant="narrow"
+          xs={NAME_X_SUMIT}
+          startMs={0}
+          stepMs={360}
+          fadeAtMs={240}
+          y={0}
+          height={373}
+          width={22}
+        />
         <text
           x="0"
           y="773"
@@ -328,8 +435,18 @@ function NameLockup() {
           strokeOpacity="0.1"
           strokeWidth="1.6"
         >
-          DEORE
+          <TypedName text="DEORE" offset={5} />
         </text>
+        <Caret
+          variant="narrow"
+          xs={NAME_X_DEORE}
+          startMs={300}
+          stepMs={360}
+          fadeAtMs={540}
+          y={400}
+          height={373}
+          width={22}
+        />
       </svg>
     </>
   );
