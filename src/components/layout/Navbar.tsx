@@ -1,10 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { SITE } from "@/data/site";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+
+/* First beat of the hero entry: the nav pill settles before anything else.
+   Keyframes and the reduced-motion switch-off live in globals.css. */
+const ENTER_STYLE = {
+  "--enter-delay": "0ms",
+  "--enter-y": "12px",
+  "--enter-dur": "420ms",
+} as CSSProperties;
 
 type NavbarProps = {
   /**
@@ -62,14 +71,15 @@ export function Navbar({ variant = "default" }: NavbarProps) {
       className="fixed top-4 left-0 right-0 z-[80] flex justify-center px-4"
     >
       <nav
+        style={ENTER_STYLE}
         className={
           isHero
-            ? `hero-nav flex w-full max-w-[1560px] items-center justify-between gap-2 rounded-2xl py-2.5 pl-5 pr-2.5 transition-shadow ${
+            ? `enter-rise hero-nav flex w-full max-w-[1560px] items-center justify-between gap-2 rounded-2xl py-2.5 pl-5 pr-2.5 transition-shadow ${
                 scrolled
                   ? "shadow-[0_16px_50px_-20px_rgba(0,0,0,0.9)]"
                   : "shadow-[0_10px_40px_-24px_rgba(0,0,0,0.8)]"
               }`
-            : `glass flex w-full max-w-4xl items-center justify-between rounded-full px-5 py-3 transition-shadow ${
+            : `enter-rise glass flex w-full max-w-4xl items-center justify-between rounded-full px-5 py-3 transition-shadow ${
                 scrolled ? "shadow-[0_8px_40px_-12px_rgba(255,0,127,0.35)]" : ""
               }`
         }

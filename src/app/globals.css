@@ -278,3 +278,85 @@ strong, b, .text-highlight {
   box-shadow: 0 16px 38px -12px rgba(255, 138, 61, 0.85);
 }
 
+
+/* ---------------------------------------------------------------------------
+   Hero entry choreography
+   One pass on load, in reading order: nav pill, then the giant name, then the
+   portrait rising into place, then the copy block and the buttons. Everything
+   moves on transform + opacity only, so nothing reflows and nothing shifts.
+
+   Delays are set per element with `--enter-delay` from the markup. The whole
+   sequence lands inside ~0.95s: the last element starts at 520ms and runs for
+   420ms. No bounce, no overshoot, one long ease-out curve.
+
+   Reduced motion: the block at the bottom of this file switches every one of
+   these off and leaves the element at its final state, so a visitor with the
+   setting on sees the finished hero immediately, not a blank stage.
+--------------------------------------------------------------------------- */
+@keyframes hero-enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--enter-y, 18px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* The name is a wide SVG lockup; it lifts a shorter distance and grows a hair
+   so it settles rather than slides. */
+@keyframes hero-enter-name {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--enter-y, 14px), 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* The portrait keeps full opacity from the first frame: it is the largest
+   thing on the page, and fading it in would push the largest-contentful paint
+   out by the length of its delay. It rises and settles on transform only. */
+@keyframes hero-enter-portrait {
+  from {
+    transform: translate3d(0, var(--enter-y, 26px), 0) scale(1.018);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.enter-rise,
+.enter-name,
+.enter-portrait {
+  animation-duration: var(--enter-dur, 460ms);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-delay: var(--enter-delay, 0ms);
+  animation-fill-mode: both;
+}
+
+.enter-rise {
+  animation-name: hero-enter-rise;
+}
+
+.enter-name {
+  animation-name: hero-enter-name;
+}
+
+.enter-portrait {
+  animation-name: hero-enter-portrait;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-rise,
+  .enter-name,
+  .enter-portrait {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

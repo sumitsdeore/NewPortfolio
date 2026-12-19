@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { SITE } from "@/data/site";
 
@@ -45,19 +46,37 @@ const HERO_COPY = {
   coords: "18°31' N 73°51' E",
 } as const;
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+/* Entry choreography. Delays are in ms and run in reading order: the nav pill
+   settles first (Navbar), then the eyebrow, the giant name, the portrait
+   rising into place, then the copy block and the buttons. The last element
+   starts at 520ms and runs for 420ms, so the whole pass lands inside ~0.95s.
+   The keyframes and the reduced-motion switch-off live in globals.css under
+   "Hero entry choreography". It is CSS, not JS, so it runs on first paint with
+   no hydration wait, and there is nothing to flash. */
+const ENTER = {
+  eyebrow: { delay: 70, y: 10 },
+  name: { delay: 110, y: 14, dur: 560 },
+  portrait: { delay: 190, y: 26, dur: 620 },
+  kicker: { delay: 300, y: 14 },
+  headline: { delay: 350, y: 16 },
+  subline: { delay: 400, y: 14 },
+  actions: { delay: 450, y: 14 },
+  rail: { delay: 520, y: 12 },
+} as const;
+
+type EnterStep = keyof typeof ENTER;
+
+function enterStyle(step: EnterStep): CSSProperties {
+  const s = ENTER[step] as { delay: number; y: number; dur?: number };
+  const style: Record<string, string> = {
+    "--enter-delay": `${s.delay}ms`,
+    "--enter-y": `${s.y}px`,
+  };
+  if (s.dur) style["--enter-dur"] = `${s.dur}ms`;
+  return style as CSSProperties;
+}
 
 export function Hero() {
-  const reduce = useReducedMotion();
-
-  // With reduced motion the elements start at their final state (`initial:
-  // false`) instead of animating in. The target is always supplied so nothing
-  // can be left at opacity 0.
-  const enter = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: reduce ? { duration: 0 } : { duration: 0.85, delay, ease: EASE },
-  });
 
   return (
     <section
@@ -73,30 +92,33 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1560px] flex-col px-5 pb-6 pt-[72px] sm:px-10 sm:pb-8 sm:pt-[148px]">
-        <motion.p
-          {...enter(0.05)}
-          className="relative z-20 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[var(--hero-ink-dim)] sm:text-[11px]"
+        <p
+          style={enterStyle("eyebrow")}
+          className="enter-rise relative z-20 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[var(--hero-ink-dim)] sm:text-[11px]"
         >
           <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
           {HERO_COPY.eyebrow}
-        </motion.p>
+        </p>
 
         {/* The name is one accessible heading; the giant lockup below is the
             same words set as a graphic, so it is hidden from screen readers. */}
         <h1 className="sr-only">{HERO_COPY.name} — Full-Stack Developer in Pune</h1>
 
-        <motion.div
-          {...enter(0.12)}
+        <div
           aria-hidden="true"
-          className="relative z-0 mt-2 w-full select-none sm:mt-1"
+          style={enterStyle("name")}
+          className="enter-name relative z-0 mt-2 w-full select-none sm:mt-1"
         >
           <NameLockup />
-        </motion.div>
+        </div>
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
             pinned to the bottom on larger screens, in front of the name. */}
         <div className="relative z-10 mx-auto -mt-[8%] w-[56%] max-w-[240px] sm:absolute sm:bottom-0 sm:left-[57.5%] sm:mx-0 sm:mt-0 sm:h-[86svh] xl:h-[88svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
-          <div className="hero-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]">
+          <div
+            style={enterStyle("portrait")}
+            className="hero-portrait enter-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]"
+          >
             <Image
               src={PORTRAIT.src}
               alt={PORTRAIT.alt}
@@ -109,34 +131,34 @@ export function Hero() {
         </div>
 
         <div className="relative z-20 mt-auto pt-3 sm:max-w-[400px] sm:pt-0 xl:max-w-[520px]">
-          <motion.p
-            {...enter(0.3)}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--hero-amber)]/35 bg-[var(--hero-amber)]/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--hero-ink)] sm:text-[11px]"
+          <p
+            style={enterStyle("kicker")}
+            className="enter-rise inline-flex items-center gap-2 rounded-full border border-[var(--hero-amber)]/35 bg-[var(--hero-amber)]/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--hero-ink)] sm:text-[11px]"
           >
             <span
               aria-hidden="true"
               className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]"
             />
             {HERO_COPY.kicker}
-          </motion.p>
+          </p>
 
-          <motion.h2
-            {...enter(0.36)}
-            className="mt-3 font-accent text-[clamp(1.45rem,2.55vw,2.15rem)] sm:mt-4 font-semibold leading-[1.14] text-[var(--hero-ink)]"
+          <h2
+            style={enterStyle("headline")}
+            className="enter-rise mt-3 font-accent text-[clamp(1.45rem,2.55vw,2.15rem)] sm:mt-4 font-semibold leading-[1.14] text-[var(--hero-ink)]"
           >
             {HERO_COPY.headline}
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            {...enter(0.4)}
-            className="mt-2 max-w-[560px] text-[12.5px] sm:mt-3 leading-relaxed text-[var(--hero-ink-dim)] sm:text-[13.5px]"
+          <p
+            style={enterStyle("subline")}
+            className="enter-rise mt-2 max-w-[560px] text-[12.5px] sm:mt-3 leading-relaxed text-[var(--hero-ink-dim)] sm:text-[13.5px]"
           >
             {HERO_COPY.subline}
-          </motion.p>
+          </p>
 
-          <motion.div
-            {...enter(0.44)}
-            className="mt-4 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3"
+          <div
+            style={enterStyle("actions")}
+            className="enter-rise mt-4 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3"
           >
             <a
               href="#projects"
@@ -165,13 +187,13 @@ export function Hero() {
               <Download size={15} aria-hidden="true" />
               Download Resume
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom rail: coordinates left, scroll cue right */}
-        <motion.div
-          {...enter(0.9)}
-          className="relative z-20 mt-4 flex items-end justify-between gap-3 sm:mt-10"
+        <div
+          style={enterStyle("rail")}
+          className="enter-rise relative z-20 mt-4 flex items-end justify-between gap-3 sm:mt-10"
         >
           <span className="hero-loc inline-flex items-center gap-2 rounded-full px-3 py-2 text-[9px] font-medium uppercase tracking-[0.14em] text-[var(--hero-ink-dim)] sm:text-[10px] sm:tracking-[0.16em]">
             <MapPin size={12} className="text-[var(--hero-amber)]" aria-hidden="true" />
@@ -186,7 +208,7 @@ export function Hero() {
             Scroll to explore
             <Sparkle />
           </span>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
