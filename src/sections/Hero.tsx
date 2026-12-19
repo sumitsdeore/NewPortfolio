@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { SITE } from "@/data/site";
 
 /* ---------------------------------------------------------------------------
@@ -12,7 +12,7 @@ import { SITE } from "@/data/site";
 
    Requirements for the replacement photo:
      • 800 x 756 px or larger, same 1.06:1 landscape ratio (or any size with
-       that ratio — the frame crops to 4:5 around the centre).
+       that ratio — the frame crops to 10:11 around the centre).
      • Head-and-shoulders, subject centred, eyes around 38–42% from the top,
        shoulders running off the bottom edge.
      • Any plain background: the script runs a segmentation model (rembg,
@@ -30,12 +30,16 @@ const PORTRAIT = {
   height: 756,
 } as const;
 
-/* Hero copy. Alternatives for `headline` are noted in the branch report. */
+/* Hero copy. */
 const HERO_COPY = {
   eyebrow: "Hi, I am",
   name: "Sumit Deore",
   kicker: "Open to full-time roles",
   headline: "Fresher full-stack developer in Pune, available to start now.",
+  subline:
+    "Building high-performance, scalable web applications with modern tech stacks.",
+  location: "Pune, India",
+  coords: "18°31' N 73°51' E",
 } as const;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -57,122 +61,146 @@ export function Hero() {
       id="home"
       className="hero-stage relative isolate w-full overflow-hidden"
     >
-      {/* Warm full-bleed backdrop */}
+      {/* Warm full-bleed backdrop, thin grid, vignette */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="hero-backdrop absolute inset-0" />
+        <div className="hero-grid absolute inset-0" />
         <div className="hero-vignette absolute inset-0" />
         <div className="hero-grain absolute inset-0" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1560px] flex-col px-5 pb-8 pt-[76px] sm:px-10 sm:pb-14 sm:pt-[118px]">
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1560px] flex-col px-5 pb-6 pt-[72px] sm:px-10 sm:pb-8 sm:pt-[148px]">
         <motion.p
           {...enter(0.05)}
-          className="relative z-10 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--hero-ink-dim)] sm:text-[13px]"
+          className="relative z-20 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[var(--hero-ink-dim)] sm:text-[11px]"
         >
-          <span aria-hidden="true" className="h-px w-7 bg-current opacity-40" />
+          <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
           {HERO_COPY.eyebrow}
         </motion.p>
 
         {/* The name is one accessible heading; the giant lockup below is the
             same words set as a graphic, so it is hidden from screen readers. */}
-        <h1 className="sr-only">
-          {HERO_COPY.name} — Full-Stack Developer in Pune
-        </h1>
+        <h1 className="sr-only">{HERO_COPY.name} — Full-Stack Developer in Pune</h1>
 
         <motion.div
           {...enter(0.12)}
           aria-hidden="true"
-          className="relative z-0 mt-2 w-full select-none sm:mt-3"
+          className="relative z-0 mt-2 w-full select-none sm:mt-1"
         >
           <NameLockup />
         </motion.div>
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
-            pinned behind the name on larger screens. Opaque cut-out, so he sits
-            solidly in front of the name. */}
-        <div className="relative mx-auto -mt-[16%] w-[64%] max-w-[280px] sm:absolute sm:bottom-[2%] sm:left-0 sm:right-0 sm:mt-0 sm:w-[42%] sm:max-w-[560px]">
-          <div className="hero-portrait relative aspect-[4/5] w-full">
+            pinned to the bottom on larger screens, in front of the name. */}
+        <div className="relative z-10 mx-auto -mt-[10%] w-[52%] max-w-[220px] sm:absolute sm:bottom-0 sm:left-[55%] sm:mx-0 sm:mt-0 sm:h-[86svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
+          <div className="hero-portrait relative aspect-[10/11] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]">
             <Image
               src={PORTRAIT.src}
               alt={PORTRAIT.alt}
               fill
               priority
-              sizes="(max-width: 640px) 70vw, 540px"
+              sizes="(max-width: 640px) 60vw, 780px"
               className="object-cover object-top"
             />
           </div>
         </div>
 
-        <div className="relative z-10 mt-auto pt-6 sm:max-w-[470px] sm:pt-0">
+        <div className="relative z-20 mt-auto pt-3 sm:max-w-[520px] sm:pt-0">
           <motion.p
             {...enter(0.3)}
-            className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--hero-ink-dim)]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--hero-amber)]/35 bg-[var(--hero-amber)]/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--hero-ink)] sm:text-[11px]"
           >
             <span
               aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-ember)]"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]"
             />
             {HERO_COPY.kicker}
           </motion.p>
 
           <motion.h2
             {...enter(0.36)}
-            className="mt-4 font-accent text-[clamp(1.5rem,2.3vw,2.05rem)] font-semibold leading-[1.15] text-[var(--hero-ink)] text-balance"
+            className="mt-3 font-accent text-[clamp(1.45rem,2.55vw,2.15rem)] sm:mt-4 font-semibold leading-[1.14] text-[var(--hero-ink)]"
           >
             {HERO_COPY.headline}
           </motion.h2>
 
+          <motion.p
+            {...enter(0.4)}
+            className="mt-2 max-w-[560px] text-[12.5px] sm:mt-3 leading-relaxed text-[var(--hero-ink-dim)] sm:text-[13.5px]"
+          >
+            {HERO_COPY.subline}
+          </motion.p>
+
           <motion.div
             {...enter(0.44)}
-            className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4"
+            className="mt-4 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3"
           >
             <a
               href="#projects"
               data-cursor="button"
-              className="hero-cta focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition-shadow duration-300 sm:px-6 sm:py-3.5 sm:text-sm"
+              className="hero-cta focus-ring inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold transition-shadow duration-300 sm:px-5 sm:py-3 sm:text-[13px]"
             >
               View Projects
-              <ArrowUpRight size={16} strokeWidth={2.5} aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={2.5} aria-hidden="true" />
             </a>
 
             <a
               href={`mailto:${SITE.email}`}
               data-cursor="button"
-              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15 sm:px-6 sm:py-3.5 sm:text-sm"
+              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15 sm:px-5 sm:py-3 sm:text-[13px]"
             >
-              <Mail size={16} aria-hidden="true" />
+              <Mail size={15} aria-hidden="true" />
               Email Me
             </a>
 
             <a
               href="/resume"
-              data-cursor="link"
-              className="focus-ring inline-flex items-center gap-1.5 rounded px-1 py-2.5 text-xs font-semibold sm:py-3.5 sm:text-sm text-[var(--hero-ink-dim)] underline-offset-4 transition-colors hover:text-[var(--hero-ink)] hover:underline"
+              data-cursor="button"
+              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15 sm:px-5 sm:py-3 sm:text-[13px]"
             >
-              Resume
-              <ArrowUpRight size={14} aria-hidden="true" />
+              <Download size={15} aria-hidden="true" />
+              Download Resume
             </a>
           </motion.div>
         </div>
-      </div>
 
-      <motion.div
-        {...enter(0.9)}
-        className="pointer-events-none absolute bottom-8 right-10 z-10 hidden items-center gap-2 text-[var(--hero-ink-dim)] lg:flex"
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-        <motion.span
-          animate={reduce ? undefined : { y: [0, 6, 0] }}
-          transition={
-            reduce
-              ? undefined
-              : { repeat: Infinity, duration: 1.8, ease: "easeInOut" }
-          }
+        {/* Bottom rail: coordinates left, scroll cue right */}
+        <motion.div
+          {...enter(0.9)}
+          className="relative z-20 mt-4 flex items-end justify-between gap-3 sm:mt-10"
         >
-          <ArrowDown size={14} aria-hidden="true" />
-        </motion.span>
-      </motion.div>
+          <span className="hero-loc inline-flex items-center gap-2 rounded-full px-3 py-2 text-[9px] font-medium uppercase tracking-[0.14em] text-[var(--hero-ink-dim)] sm:text-[10px] sm:tracking-[0.16em]">
+            <MapPin size={12} className="text-[var(--hero-amber)]" aria-hidden="true" />
+            {HERO_COPY.location}
+            <span aria-hidden="true" className="opacity-40">
+              //
+            </span>
+            {HERO_COPY.coords}
+          </span>
+
+          <span className="hidden items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[var(--hero-ink-dim)] sm:flex">
+            Scroll to explore
+            <Sparkle />
+          </span>
+        </motion.div>
+      </div>
     </section>
+  );
+}
+
+/** Four-point sparkle used next to the scroll cue. */
+function Sparkle() {
+  return (
+    <motion.svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4 text-[var(--hero-ink)]"
+      aria-hidden="true"
+      fill="currentColor"
+      animate={{ opacity: [0.55, 1, 0.55], scale: [0.92, 1.06, 0.92] }}
+      transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <path d="M12 1.6c.9 7.1 3.3 9.5 10.4 10.4-7.1.9-9.5 3.3-10.4 10.4-.9-7.1-3.3-9.5-10.4-10.4C8.7 11.1 11.1 8.7 12 1.6Z" />
+    </motion.svg>
   );
 }
 
@@ -184,18 +212,46 @@ export function Hero() {
  * `textLength` pins the total advance too, so the fallback font also fits.
  * Anton metrics: cap height 0.8594em, "SUMIT DEORE" 4.8169em, "SUMIT" 2.3032em,
  * "DEORE" 2.2793em.
+ *
+ * The fill is a vertical gradient at low alpha, so the warm backdrop, its grid
+ * and its glow read through the letterforms — frosted glass, not paint.
  */
 function NameLockup() {
   return (
     <>
-      {/* Desktop / tablet: one line across the full width */}
+      {/* Desktop / tablet: one line, bled past both edges like the reference */}
       <svg
         viewBox="0 0 963.4 175"
-        className="hero-name hidden w-full sm:block"
+        className="hero-name -ml-[2.5%] hidden w-[105%] max-w-none sm:block"
         role="presentation"
         focusable="false"
       >
-        <text x="0" y="172" fontSize="200" textLength="963.4" lengthAdjust="spacing">
+        <defs>
+          <linearGradient
+            id="hero-name-desktop"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="880"
+            y2="176"
+          >
+            <stop offset="0%" stopColor="#fffaf4" stopOpacity="0.92" />
+            <stop offset="30%" stopColor="#fdf3e6" stopOpacity="0.80" />
+            <stop offset="65%" stopColor="#f7e9d7" stopOpacity="0.62" />
+            <stop offset="100%" stopColor="#efdcc4" stopOpacity="0.46" />
+          </linearGradient>
+        </defs>
+        <text
+          x="0"
+          y="172"
+          fontSize="200"
+          textLength="963.4"
+          lengthAdjust="spacing"
+          fill="url(#hero-name-desktop)"
+          stroke="#fff6ec"
+          strokeOpacity="0.1"
+          strokeWidth="1"
+        >
           SUMIT DEORE
         </text>
       </svg>
@@ -207,10 +263,45 @@ function NameLockup() {
         role="presentation"
         focusable="false"
       >
-        <text x="0" y="373" fontSize="434" textLength="1000" lengthAdjust="spacing">
+        <defs>
+          <linearGradient
+            id="hero-name-mobile"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="880"
+            y2="782"
+          >
+            <stop offset="0%" stopColor="#fffaf4" stopOpacity="0.90" />
+            <stop offset="32%" stopColor="#fdf3e6" stopOpacity="0.78" />
+            <stop offset="68%" stopColor="#f7e9d7" stopOpacity="0.60" />
+            <stop offset="100%" stopColor="#efdcc4" stopOpacity="0.44" />
+          </linearGradient>
+        </defs>
+        <text
+          x="0"
+          y="373"
+          fontSize="434"
+          textLength="1000"
+          lengthAdjust="spacing"
+          fill="url(#hero-name-mobile)"
+          stroke="#fff6ec"
+          strokeOpacity="0.1"
+          strokeWidth="1.6"
+        >
           SUMIT
         </text>
-        <text x="0" y="773" fontSize="434" textLength="1000" lengthAdjust="spacing">
+        <text
+          x="0"
+          y="773"
+          fontSize="434"
+          textLength="1000"
+          lengthAdjust="spacing"
+          fill="url(#hero-name-mobile)"
+          stroke="#fff6ec"
+          strokeOpacity="0.1"
+          strokeWidth="1.6"
+        >
           DEORE
         </text>
       </svg>

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { SITE } from "@/data/site";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 type NavbarProps = {
   /**
@@ -64,7 +64,7 @@ export function Navbar({ variant = "default" }: NavbarProps) {
       <nav
         className={
           isHero
-            ? `hero-pill flex w-full max-w-5xl items-center justify-between gap-2 rounded-full py-2 pl-5 pr-2 transition-shadow ${
+            ? `hero-nav flex w-full max-w-[1560px] items-center justify-between gap-2 rounded-2xl py-2.5 pl-5 pr-2.5 transition-shadow ${
                 scrolled
                   ? "shadow-[0_16px_50px_-20px_rgba(0,0,0,0.9)]"
                   : "shadow-[0_10px_40px_-24px_rgba(0,0,0,0.8)]"
@@ -89,19 +89,26 @@ export function Navbar({ variant = "default" }: NavbarProps) {
             {SITE.name}
             {!isHero && <span className="text-blue">.</span>}
           </span>
-          <span
-            aria-hidden="true"
-            className="hidden h-3 w-px bg-current opacity-20 md:block"
-          />
-          <span
-            className={
-              isHero
-                ? "hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--hero-ink-dim)] md:block"
-                : "hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted md:block"
-            }
-          >
-            {SITE.role}
-          </span>
+          {isHero ? (
+            <span
+              className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--hero-ink-dim)] md:block"
+            >
+              <span aria-hidden="true" className="mr-2 opacity-40">
+                //
+              </span>
+              {SITE.role}
+            </span>
+          ) : (
+            <>
+              <span
+                aria-hidden="true"
+                className="hidden h-3 w-px bg-current opacity-20 md:block"
+              />
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted md:block">
+                {SITE.role}
+              </span>
+            </>
+          )}
         </a>
 
         <ul className={isHero ? "hidden items-center gap-1 md:flex" : "hidden items-center gap-7 md:flex"}>
@@ -133,18 +140,33 @@ export function Navbar({ variant = "default" }: NavbarProps) {
           })}
         </ul>
 
-        <Link
-          href="/resume"
-          data-cursor="button"
-          className={
-            isHero
-              ? "hero-cta focus-ring hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-shadow md:inline-flex"
-              : "hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-transform hover:scale-105 md:block focus-ring"
-          }
-        >
-          Resume
-          {isHero && <span aria-hidden="true">→</span>}
-        </Link>
+        {isHero ? (
+          <div className="hidden items-center gap-2 md:flex">
+            <Link
+              href="/resume"
+              data-cursor="button"
+              className="hero-outline-amber focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors"
+            >
+              Resume
+              <ArrowUpRight size={13} strokeWidth={2.5} aria-hidden="true" />
+            </Link>
+            <span className="hero-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--hero-ink)] lg:inline-flex">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]"
+              />
+              Available for work
+            </span>
+          </div>
+        ) : (
+          <Link
+            href="/resume"
+            data-cursor="button"
+            className="hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-transform hover:scale-105 md:block focus-ring"
+          >
+            Resume
+          </Link>
+        )}
 
         <button
           aria-label="Toggle menu"
@@ -188,6 +210,13 @@ export function Navbar({ variant = "default" }: NavbarProps) {
               >
                 Resume
               </Link>
+            </li>
+            <li className="flex items-center gap-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--hero-ink-dim)]">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]"
+              />
+              Available for work
             </li>
           </ul>
         </motion.div>

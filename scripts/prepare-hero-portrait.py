@@ -39,13 +39,14 @@ LO, HI = 0.04, 0.96
 # and all of them live at the frame borders, well outside his face and hair:
 #   • sides: the hero frames the photo 4:5, which crops the outer 11.25% of the
 #     width, so the fade reaches zero exactly at the visible boundary.
-#   • bottom: the shoulders meet the fold.
+#   • bottom: none. The hero lets his chest run off the frame edge, so a
+#     dissolve there would only leave a pale band above the cut.
 # Fractions of the width/height.
 CROP_SIDE = 0.1125  # matches object-cover on a 4:5 frame
 SIDE_RAMP = 0.14    # width of the dissolve, inward from the crop boundary
 SIDE_FROM = 0.52    # side dissolve only applies below here (his shoulders)
 SIDE_TO = 0.64     # ...and is at full strength from here down
-BOTTOM_START = 0.88 # bottom dissolve begins here and ends at the frame edge
+BOTTOM_START = 1.0  # no bottom dissolve: the hero runs his chest off the frame edge
 
 
 def smoothstep(t: np.ndarray) -> np.ndarray:
@@ -85,10 +86,11 @@ def main() -> int:
     side = np.minimum(left, right)
     side_weight = smoothstep((y - SIDE_FROM) / (SIDE_TO - SIDE_FROM))
     side = 1.0 - side_weight[:, None] * (1.0 - side)[None, :]
-    # Bottom: 0 at the frame edge, 1 by BOTTOM_START.
-    bottom = 1.0 - smoothstep((y - BOTTOM_START) / (1.0 - BOTTOM_START))
-
-    a *= side * bottom[:, None]
+    # Bottom: 0 at the frame edge, 1 by BOTTOM_START (1.0 = no dissolve).
+    if BOTTOM_START < 1.0:
+        bottom = 1.0 - smoothstep((y - BOTTOM_START) / (1.0 - BOTTOM_START))
+        a *= bottom[:, None]
+    a *= side
 
     rgba[:, :, 3] = np.clip(a, 0.0, 1.0)
     out = Image.fromarray((rgba * 255.0 + 0.5).astype(np.uint8), mode="RGBA")
