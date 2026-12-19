@@ -48,18 +48,27 @@ const HERO_COPY = {
 
 /* ENTRY SEQUENCE
    His brief, in his words: the name types out one letter at a time, then the
-   portrait arrives, then everything else appears. So:
+   portrait arrives, then everything else appears. He then asked for the whole
+   entry to run 3-4 seconds and to be as smooth as possible: the beats are
+   stretched and every move is a long ease-out. So:
 
      0 ms     the nav pill is already there and never animates. It is the frame
               of the page, not content, and a nav that fades in late reads as a
               broken page.
-     0 ms     SUMIT DEORE starts typing: one character every 60 ms, each taking
-              80 ms to come up, so the last one lands at 680 ms.
-     690 ms   the portrait arrives: it is invisible while the name types, then
-              comes up (opacity in by ~900 ms) and rises 26 px into place,
-              settling at 1230 ms.
-     1050 ms  the eyebrow, kicker, headline, sub-line, the three buttons and the
-              bottom rail all come up together over 420 ms.
+     0 ms     SUMIT DEORE starts typing: one character every 145 ms, each taking
+              200 ms to come up, so each letter is still settling as the next
+              begins and the line flows instead of ticking. The last one lands
+              at 1650 ms.
+     1700 ms  the portrait arrives: it is invisible while the name types, then
+              comes up and rises 26 px into place over 1100 ms, coming to rest
+              at 2800 ms.
+     2600 ms  the eyebrow, kicker, headline, sub-line, the three buttons and the
+              bottom rail all come up together over 900 ms, landing at 3500 ms.
+
+   Nothing starts or stops abruptly and nothing moves linearly: the characters
+   ease in over 200 ms, the copy group and the portrait each ride a long
+   ease-out, and the caret steps at exactly the typing rate before fading out
+   over 240 ms as the last letter lands.
 
    Nothing is appended to the DOM. Every character is its own <tspan> sitting in
    its final position from the first frame, and only its opacity changes, so the
@@ -92,15 +101,15 @@ function cssVars(vars: Record<string, string>): CSSProperties {
 /* Everything after the portrait: one group, one delay, so it reads as
    "and then the rest of the page arrives". */
 const REST_ENTER = cssVars({
-  "--enter-delay": "1050ms",
+  "--enter-delay": "2600ms",
   "--enter-y": "14px",
-  "--enter-dur": "420ms",
+  "--enter-dur": "900ms",
 });
 
 const PORTRAIT_ENTER = cssVars({
-  "--enter-delay": "690ms",
+  "--enter-delay": "1700ms",
   "--enter-y": "26px",
-  "--enter-dur": "540ms",
+  "--enter-dur": "1100ms",
 });
 
 /** The wordmark text, one character per <tspan>, in typing order. */
@@ -371,8 +380,8 @@ function NameLockup() {
           variant="wide"
           xs={NAME_X_WIDE}
           startMs={0}
-          stepMs={720}
-          fadeAtMs={600}
+          stepMs={1450}
+          fadeAtMs={1450}
           y={0}
           height={172}
           width={11}
@@ -418,8 +427,8 @@ function NameLockup() {
           variant="narrow"
           xs={NAME_X_SUMIT}
           startMs={0}
-          stepMs={360}
-          fadeAtMs={240}
+          stepMs={580}
+          fadeAtMs={580}
           y={0}
           height={373}
           width={22}
@@ -440,9 +449,9 @@ function NameLockup() {
         <Caret
           variant="narrow"
           xs={NAME_X_DEORE}
-          startMs={300}
-          stepMs={360}
-          fadeAtMs={540}
+          startMs={725}
+          stepMs={580}
+          fadeAtMs={1305}
           y={400}
           height={373}
           width={22}

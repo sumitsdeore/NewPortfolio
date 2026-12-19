@@ -285,15 +285,21 @@ strong, b, .text-highlight {
    the frame of the page.
 
    Every character is its own <tspan> in its final position, so only opacity
-   moves and the wordmark can never reflow. The portrait keeps full opacity and
-   animates transform only, so the largest paint is not pushed out behind the
-   typing. Everything after the portrait shares one delay and one duration, so
-   it reads as one group arriving.
+   moves and the wordmark can never reflow. The portrait is genuinely absent
+   while the name types, then arrives and settles; it animates transform and
+   opacity only, so nothing reflows. Everything after the portrait shares one
+   delay and one duration, so it reads as one group arriving.
 
    Delays are set from the markup: `--i` per character, `--enter-delay` and
    `--enter-dur` per block, and the caret's own `--caret-*` vars. It is all CSS,
    so the first character starts on first paint with no hydration wait and
    nothing flashes.
+
+   Pace: he asked for the whole entry to take 3-4 seconds and to feel smooth
+   rather than stepped. So the typing runs one character every 145 ms with a
+   200 ms fade per character - each letter overlaps the next, which is what
+   makes it read as flowing rather than ticking. Every easing here is a long
+   ease-out: nothing starts or stops abruptly, and nothing moves linearly.
 
    Reduced motion: the block at the bottom of this file switches every one of
    these off and leaves the hero at its finished state, so a visitor with the
@@ -324,7 +330,7 @@ strong, b, .text-highlight {
 /* The portrait is genuinely absent while the name types: it starts at opacity
    0 and only comes up once the wordmark is complete, then rises and settles.
    Its opacity lands inside the first 40% of the window, so the photo is on
-   screen by ~900ms rather than at the end of the settle. */
+   screen well before the settle finishes rather than popping in at the end. */
 @keyframes hero-enter-portrait {
   0% {
     opacity: 0;
@@ -413,35 +419,40 @@ strong, b, .text-highlight {
 
 .hero-char {
   animation-name: hero-char-in;
-  animation-duration: 80ms;
-  animation-timing-function: linear;
-  animation-delay: calc(var(--i, 0) * 60ms);
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-delay: calc(var(--i, 0) * 145ms);
   animation-fill-mode: both;
 }
 
 .enter-rise,
 .enter-portrait {
   animation-duration: var(--enter-dur, 460ms);
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-delay: var(--enter-delay, 0ms);
   animation-fill-mode: both;
 }
 
+/* The copy group: a plain ease-out, so the 14 px lift and the fade are still
+   gently settling at the end of the window instead of snapping into place. */
 .enter-rise {
   animation-name: hero-enter-rise;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+/* The portrait: a softer, longer ease-out over 26 px, so it arrives and comes
+   to rest rather than arriving and stopping. */
 .enter-portrait {
   animation-name: hero-enter-portrait;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   transform-origin: 50% 100%;
 }
 
 .hero-caret {
   fill: #fff6ec;
   fill-opacity: 0.4;
-  animation-duration: var(--caret-step, 720ms), 90ms;
+  animation-duration: var(--caret-step, 720ms), 240ms;
   animation-delay: var(--caret-start, 0ms), var(--caret-fade-at, 600ms);
-  animation-timing-function: step-end, linear;
+  animation-timing-function: step-end, ease-out;
   animation-fill-mode: both, both;
 }
 
