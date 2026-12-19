@@ -367,7 +367,7 @@ export default function ResumePage() {
                   <h3 className="mt-1.5 font-display text-base text-white uppercase tracking-tight leading-snug">
                     Master of Computer Applications (MCA)
                   </h3>
-                  <p className="text-xs text-white/60 font-medium mt-0.5">VIT Vellore</p>
+                  <p className="text-xs text-white/60 font-medium mt-0.5">VIT Vellore (Online)</p>
                 </div>
 
                 {/* Bachelors */}

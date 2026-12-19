@@ -47,12 +47,12 @@ const TIMELINE_STEPS: StoryStep[] = [
     phase: "03 / Intelligence",
     year: "2026 — 2028",
     title: "VIT Vellore & AI",
-    subtitle: "Masters in Computer Applications",
+    subtitle: "Online Masters in Computer Applications",
     color: "#FF2A54",
     icon: Cpu,
     text: (
       <>
-        Currently pursuing MCA at <strong>VIT Vellore</strong>, with a primary focus on <strong>autonomous software</strong>. I build <strong>autonomous developer agents</strong> using the <strong>Google Antigravity SDK</strong>, coordinate pipelines using <strong>LangChain</strong>, automate workflows with <strong>n8n</strong>, and run local code completion assistants to augment dev flows.
+        Currently pursuing an online MCA at <strong>VIT Vellore</strong>, with a primary focus on <strong>autonomous software</strong>. I build <strong>autonomous developer agents</strong> using the <strong>Google Antigravity SDK</strong>, coordinate pipelines using <strong>LangChain</strong>, automate workflows with <strong>n8n</strong>, and run local code completion assistants to augment dev flows.
       </>
     ),
   },

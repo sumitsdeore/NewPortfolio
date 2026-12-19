@@ -39,7 +39,7 @@ export function Footer() {
       </div>
 
       <p className="mt-8 text-center text-xs text-muted-2">
-        © {new Date().getFullYear()} {SITE.name}. Built with Next.js, React Three Fiber & a lot of coffee. (And yes, this portfolio is not copied, it's an original copy! 😉)
+        © {new Date().getFullYear()} {SITE.name}. Built with Next.js, React Three Fiber & a lot of coffee.
       </p>
     </footer>
   );

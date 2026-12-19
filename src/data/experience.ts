@@ -16,7 +16,7 @@ export const EXPERIENCE = [
 export const EDUCATION = [
   {
     degree: "Masters in Computer Applications (MCA)",
-    school: "VIT Vellore",
+    school: "VIT Vellore (Online)",
     period: "2026 — 2028",
     details: "Focusing on advanced computer science, algorithms, software design, and distributed applications.",
   },

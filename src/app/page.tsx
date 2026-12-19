@@ -46,13 +46,13 @@ export default function Home() {
       <Navbar />
       <main className="relative overflow-hidden">
         <Hero />
+        <Projects />
         <Stats />
         <About />
         <Skills />
         <Concepts />
         <Tools />
         <TechOrbit />
-        <Projects />
         <Experience />
         <AISection />
         <GitHubStats />

@@ -101,7 +101,7 @@ export function Hero() {
             Available for projects
           </div>
 
-          <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-white sm:text-5xl md:text-6xl tracking-tight">
+          <h1 className="font-display text-[clamp(1.55rem,8.1vw,2.25rem)] font-extrabold uppercase leading-[0.95] text-white sm:text-5xl md:text-6xl tracking-tight">
             Sumit Deore — <br />
             Building <span className="text-gradient">AI</span> Products, <br />
             & Intelligent <br />

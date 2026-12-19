@@ -22,7 +22,7 @@ function ProjectCard({
       onClick={onOpen}
       data-cursor="button"
       whileHover="hover"
-      className="group relative glass flex h-[440px] w-[85vw] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-3xl p-8 text-left sm:w-[520px]"
+      className="group relative glass flex min-h-[380px] w-full flex-col justify-end overflow-hidden rounded-3xl p-8 text-left sm:h-[440px] sm:w-[520px] sm:shrink-0 sm:snap-start"
     >
       <motion.div
         variants={{ hover: { scale: 1.06 } }}
@@ -168,7 +168,7 @@ export function Projects() {
         />
       </div>
 
-      <Reveal className="mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:px-[max(1.5rem,calc((100vw-72rem)/2))]">
+      <Reveal className="mt-14 flex flex-col gap-6 px-6 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-row sm:snap-x sm:snap-mandatory sm:overflow-x-auto md:px-[max(1.5rem,calc((100vw-72rem)/2))]">
         {PROJECTS.map((project) => (
           <ProjectCard
             key={project.slug}
