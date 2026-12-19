@@ -55,9 +55,9 @@ const HERO_COPY = {
               broken page.
      0 ms     SUMIT DEORE starts typing: one character every 60 ms, each taking
               80 ms to come up, so the last one lands at 680 ms.
-     690 ms   the portrait rises 26 px and settles over 540 ms, full opacity the
-              whole way so the largest paint is never pushed out behind the
-              typing.
+     690 ms   the portrait arrives: it is invisible while the name types, then
+              comes up (opacity in by ~900 ms) and rises 26 px into place,
+              settling at 1230 ms.
      1050 ms  the eyebrow, kicker, headline, sub-line, the three buttons and the
               bottom rail all come up together over 420 ms.
 

@@ -321,14 +321,20 @@ strong, b, .text-highlight {
   }
 }
 
-/* The portrait keeps full opacity from the first frame: it is the largest
-   thing on the page, and fading it in would push the largest-contentful paint
-   out by the length of its delay. It rises and settles on transform only. */
+/* The portrait is genuinely absent while the name types: it starts at opacity
+   0 and only comes up once the wordmark is complete, then rises and settles.
+   Its opacity lands inside the first 40% of the window, so the photo is on
+   screen by ~900ms rather than at the end of the settle. */
 @keyframes hero-enter-portrait {
-  from {
+  0% {
+    opacity: 0;
     transform: translate3d(0, var(--enter-y, 26px), 0) scale(1.018);
   }
-  to {
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
