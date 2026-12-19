@@ -35,9 +35,9 @@ CREAM = (255, 246, 236)
 CREAM_DIM = (255, 246, 236, 168)
 EMBER = (255, 138, 61)
 
-# The hero frames the portrait at 10:11, which crops the outer 7.06% of the
-# width; the OG uses the same crop so the two images agree.
-CROP_SIDE = 0.0706
+# The cut-out is already trimmed to his silhouette (he is cut from the studio
+# portrait in the reference mockup), so the OG uses it whole.
+CROP_SIDE = 0.0
 
 
 def radial(cx, cy, rx, ry, stops, grid):
@@ -175,7 +175,7 @@ def main() -> int:
     target_h = H
     target_w = int(por.width * target_h / por.height)
     por = por.resize((target_w, target_h), Image.LANCZOS)
-    canvas.alpha_composite(por, (W - target_w + 26, H - target_h))
+    canvas.alpha_composite(por, (W - target_w, H - target_h))
 
     draw = ImageDraw.Draw(canvas)
 

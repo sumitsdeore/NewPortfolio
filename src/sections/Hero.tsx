@@ -6,9 +6,12 @@ import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { SITE } from "@/data/site";
 
 /* ---------------------------------------------------------------------------
-   HERO PORTRAIT — single-file swap
-   Replace public/MyPhoto.png (keep the same filename), then run
-   `python3 scripts/prepare-hero-portrait.py` and rebuild. Nothing else changes.
+   HERO PORTRAIT — cut from the reference mockup
+   public/hero-portrait.png is his studio portrait (dark shirt, warm rim light)
+   cut out of the mockup by `python3 scripts/cut-portrait-from-mockup.py <mockup>`.
+   The older route — replace public/MyPhoto.png, then run
+   `python3 scripts/prepare-hero-portrait.py` — still works if he ever supplies a
+   new photo.
 
    Requirements for the replacement photo:
      • 800 x 756 px or larger, same 1.06:1 landscape ratio (or any size with
@@ -26,8 +29,8 @@ import { SITE } from "@/data/site";
 const PORTRAIT = {
   src: "/hero-portrait.png",
   alt: "Sumit Deore, Full-Stack Developer based in Pune",
-  width: 800,
-  height: 756,
+  width: 1600,
+  height: 1357,
 } as const;
 
 /* Hero copy. */
@@ -92,8 +95,8 @@ export function Hero() {
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
             pinned to the bottom on larger screens, in front of the name. */}
-        <div className="relative z-10 mx-auto -mt-[10%] w-[52%] max-w-[220px] sm:absolute sm:bottom-0 sm:left-[58%] xl:left-[55%] sm:mx-0 sm:mt-0 sm:h-[80svh] xl:h-[86svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
-          <div className="hero-portrait relative aspect-[10/11] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]">
+        <div className="relative z-10 mx-auto -mt-[8%] w-[56%] max-w-[240px] sm:absolute sm:bottom-0 sm:left-[57.5%] sm:mx-0 sm:mt-0 sm:h-[86svh] xl:h-[88svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
+          <div className="hero-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]">
             <Image
               src={PORTRAIT.src}
               alt={PORTRAIT.alt}
