@@ -218,37 +218,12 @@ strong, b, .text-highlight {
   letter-spacing: 0;
 }
 
-/* The portrait is blended, never cut out: the near-black studio background
-   disappears into the warm gradient, and the mask feathers every edge. */
-/* Masks use white/transparent stops so they work whether the engine treats the
-   mask as alpha or luminance. */
+/* The portrait is a real cut-out: transparent PNG, painted normally at full
+   opacity. No blend mode and no feathering mask, so the name is completely
+   behind him and he is completely solid in front. The only soft edge is the
+   bottom fold, baked into the PNG's alpha by scripts/prepare-hero-portrait.py. */
 .hero-portrait {
-  mix-blend-mode: screen;
-  /* Lifting contrast clips the studio-black background to true black, so
-     `screen` contributes nothing where the photo meets the gradient. */
-  filter: saturate(1.04) contrast(1.06) brightness(1.14);
-  /* One radial mask feathers all four edges: opaque across the face, fading
-     before the sides and the bottom so the photo dissolves into the gradient.
-     No mask-composite needed, so it behaves the same in every engine. */
-  -webkit-mask-image: radial-gradient(
-    72% 62% at 50% 32%,
-    #fff 34%,
-    rgba(255, 255, 255, 0.68) 58%,
-    rgba(255, 255, 255, 0.24) 78%,
-    transparent 92%
-  );
-  mask-image: radial-gradient(
-    72% 62% at 50% 32%,
-    #fff 34%,
-    rgba(255, 255, 255, 0.68) 58%,
-    rgba(255, 255, 255, 0.24) 78%,
-    transparent 92%
-  );
-}
-
-.hero-portrait-shade {
-  background-image: radial-gradient(76% 70% at 50% 34%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.4) 84%, rgba(0, 0, 0, 0.62) 100%);
-  mix-blend-mode: multiply;
+  filter: saturate(1.04) contrast(1.04) brightness(1.1);
 }
 
 .hero-pill {
@@ -274,8 +249,3 @@ strong, b, .text-highlight {
   box-shadow: 0 16px 38px -12px rgba(255, 138, 61, 0.85);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-portrait {
-    transition: none !important;
-  }
-}

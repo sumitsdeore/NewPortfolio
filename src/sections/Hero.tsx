@@ -7,22 +7,21 @@ import { SITE } from "@/data/site";
 
 /* ---------------------------------------------------------------------------
    HERO PORTRAIT — single-file swap
-   Replace public/MyPhoto.png (keep the same filename) and the hero picks the
-   new photo up. No other change needed.
+   Replace public/MyPhoto.png (keep the same filename), then run
+   `python3 scripts/prepare-hero-portrait.py` and rebuild. Nothing else changes.
 
    Requirements for the replacement photo:
      • 800 x 756 px or larger, same 1.06:1 landscape ratio (or any size with
        that ratio — the frame crops to 4:5 around the centre).
      • Head-and-shoulders, subject centred, eyes around 38–42% from the top,
        shoulders running off the bottom edge.
-     • Near-black background. The hero blends the photo with
-       `mix-blend-mode: screen`, so a pure-black background contributes nothing
-       and the frame edge disappears.
-     • After replacing the file, regenerate the processed copy the hero
-       actually renders: `python3 scripts/prepare-hero-portrait.py`
-       (public/MyPhoto.png -> public/hero-portrait.png, needs Pillow). That
-       script clamps the studio background to true black with a soft luminance
-       ramp; skip it and the photo's rectangular frame shows up as a panel.
+     • Any plain background: the script runs a segmentation model (rembg,
+       isnet-general-use) and writes a real alpha cut-out, so the backdrop is
+       removed rather than blended away. No blend mode is used, which is what
+       keeps the giant name fully behind him.
+     • The script needs `pip install rembg onnxruntime pillow numpy`; the model
+       downloads once. Its output, public/hero-portrait.png, is committed, so
+       the site builds without Python.
 --------------------------------------------------------------------------- */
 const PORTRAIT = {
   src: "/hero-portrait.png",
@@ -89,10 +88,8 @@ export function Hero() {
         </motion.div>
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
-            pinned behind the name on larger screens. Centred with auto margins
-            rather than a translate: a transform here would create a stacking
-            context and stop `mix-blend-mode` on the photo from reaching the
-            hero backdrop. */}
+            pinned behind the name on larger screens. Opaque cut-out, so he sits
+            solidly in front of the name. */}
         <div className="relative mx-auto -mt-[16%] w-[64%] max-w-[280px] sm:absolute sm:bottom-[2%] sm:left-0 sm:right-0 sm:mt-0 sm:w-[42%] sm:max-w-[560px]">
           <div className="hero-portrait relative aspect-[4/5] w-full">
             <Image
@@ -103,7 +100,6 @@ export function Hero() {
               sizes="(max-width: 640px) 70vw, 540px"
               className="object-cover object-top"
             />
-            <div aria-hidden="true" className="hero-portrait-shade absolute inset-0" />
           </div>
         </div>
 
