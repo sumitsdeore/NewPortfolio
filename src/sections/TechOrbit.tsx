@@ -99,7 +99,7 @@ function Ring({
                 e.currentTarget.style.boxShadow = `0 0 15px ${item.color}40`;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                e.currentTarget.style.borderColor = "rgba(255, 246, 236, 0.12)";
                 e.currentTarget.style.boxShadow = "none";
               }}
             >

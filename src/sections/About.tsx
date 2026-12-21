@@ -108,7 +108,7 @@ export function About() {
                   <div
                     className="absolute -left-[43px] top-2 flex h-6 w-6 items-center justify-center rounded-full border bg-black transition-all duration-300"
                     style={{
-                      borderColor: isActive ? step.color : "rgba(255, 255, 255, 0.1)",
+                      borderColor: isActive ? step.color : "rgba(255, 246, 236, 0.12)",
                       boxShadow: isActive ? `0 0 15px ${step.color}60` : "none",
                     }}
                   >
@@ -124,8 +124,8 @@ export function About() {
                   <div
                     className="rounded-2xl border p-4 transition-all duration-300 hover:bg-white/[0.02]"
                     style={{
-                      borderColor: isActive ? step.color : "rgba(255, 255, 255, 0.05)",
-                      backgroundColor: isActive ? `${step.color}05` : "rgba(255, 255, 255, 0.01)",
+                      borderColor: isActive ? step.color : "rgba(255, 246, 236, 0.08)",
+                      backgroundColor: isActive ? `${step.color}05` : "rgba(255, 246, 236, 0.02)",
                       boxShadow: isActive ? `0 0 20px ${step.color}08` : "none",
                     }}
                   >
