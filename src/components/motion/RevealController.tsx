@@ -57,6 +57,9 @@ export function RevealController() {
       });
     }, 6000);
 
+    // The arming attribute is deliberately left in place: under React's
+    // development double-mount the effect runs twice, and clearing it here
+    // would leave the second run unable to reveal anything.
     return () => {
       observer.disconnect();
       mutations.disconnect();
