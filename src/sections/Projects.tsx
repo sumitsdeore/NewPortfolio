@@ -167,6 +167,15 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
     mass: 0.4,
   });
 
+  // The exit. Once the pin lets go, the frame fades out over the first stretch
+  // of its release instead of sliding away with the heading half cut off. This
+  // is zero for the whole pin, so the heading is fully opaque until the pin ends.
+  const { scrollYProgress: releaseProgress } = useScroll({
+    target: sectionRef,
+    offset: ["end end", "end start"],
+  });
+  const frameOpacity = useTransform(releaseProgress, [0, 0.55], [1, 0]);
+
   useEffect(() => {
     const measure = () => {
       const track = trackRef.current;
@@ -201,8 +210,11 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
   }
 
   return (
-    <div ref={sectionRef} className="relative hidden md:block md:h-[240vh]">
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
+    <div ref={sectionRef} className="relative hidden md:block md:h-[320vh]">
+      <motion.div
+        style={{ opacity: frameOpacity }}
+        className="sticky top-0 flex h-[100svh] flex-col overflow-hidden"
+      >
         {/* Anchored for the whole pin, released with the cards at the end. */}
         <div className="section-shell w-full shrink-0 pt-24 pb-6">
           <SectionHeading {...PROJECT_HEADING} />
@@ -225,7 +237,7 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
             ))}
           </motion.div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
