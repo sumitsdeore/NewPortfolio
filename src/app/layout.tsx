@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Syncopate, Syne, Plus_Jakarta_Sans } from "next/font/google";
+import { Syne, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
-
-const syncopate = Syncopate({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-syncopate",
-  display: "swap",
-});
 
 const syne = Syne({
   subsets: ["latin"],
@@ -19,9 +12,10 @@ const syne = Syne({
   display: "swap",
 });
 
-// Hero display face: condensed heavy grotesque used for the giant name in the
-// hero. Self-hosted (single latin woff2, ~18 KB) so the build never depends on
-// a network fetch at compile time.
+// The hero's display face: condensed heavy grotesque, used for the giant name
+// in the hero and now for every oversized heading on the site. Self-hosted
+// (single latin woff2, ~18 KB) so the build never depends on a network fetch at
+// compile time.
 const anton = localFont({
   src: "../fonts/Anton-latin.woff2",
   weight: "400",
@@ -167,7 +161,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${syncopate.variable} ${syne.variable} ${plusJakarta.variable} ${anton.variable}`}>
+    <html lang="en" className={`${syne.variable} ${plusJakarta.variable} ${anton.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

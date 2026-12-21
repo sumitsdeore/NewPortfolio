@@ -173,7 +173,7 @@ export function Tools() {
   const IconComponent = activeTool.icon;
 
   return (
-    <section id="tools" className="relative mx-auto max-w-6xl px-6 py-32">
+    <section id="tools" className="section-shell relative py-24 sm:py-32">
       <SectionHeading
         eyebrow="Tools"
         title="Developer Cockpit"
@@ -198,9 +198,9 @@ export function Tools() {
                   onClick={() => setSelectedIndex(idx)}
                   className="group relative flex aspect-square flex-col items-center justify-center rounded-2xl border bg-white/[0.02] transition-all duration-300 hover:scale-105"
                   style={{
-                    borderColor: isSelected ? tool.color : "rgba(255, 255, 255, 0.05)",
-                    backgroundColor: isSelected ? `${tool.color}08` : "rgba(255, 255, 255, 0.02)",
-                    boxShadow: isSelected ? `0 0 20px ${tool.color}15` : "none",
+                    borderColor: isSelected ? "rgba(247, 168, 51, 0.55)" : "rgba(255, 246, 236, 0.08)",
+                    backgroundColor: isSelected ? "rgba(247, 168, 51, 0.08)" : "rgba(255, 246, 236, 0.02)",
+                    boxShadow: isSelected ? "0 0 20px rgba(255, 138, 61, 0.18)" : "none",
                   }}
                 >
                   <ToolIcon
@@ -217,7 +217,7 @@ export function Tools() {
                     <motion.span
                       layoutId="active-tool-dot"
                       className="absolute bottom-2 h-1 w-1 rounded-full"
-                      style={{ backgroundColor: tool.color }}
+                      style={{ backgroundColor: "var(--hero-amber)" }}
                     />
                   )}
                 </button>
@@ -225,7 +225,7 @@ export function Tools() {
             })}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-white/5 bg-white/[0.01] p-5">
+          <div className="warm-card mt-8 rounded-2xl p-5">
             <h4 className="font-accent text-sm font-semibold uppercase tracking-wider text-white">
               {activeTool.name}
             </h4>
@@ -237,7 +237,7 @@ export function Tools() {
 
         {/* Right Side: Mock Interactive Terminal Workspace */}
         <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#070709] shadow-2xl">
+          <div className="warm-slab overflow-hidden rounded-2xl">
             {/* Terminal Window Header */}
             <div className="flex items-center justify-between border-b border-white/5 bg-white/[0.02] px-4 py-3">
               <div className="flex gap-2">
@@ -254,7 +254,7 @@ export function Tools() {
             {/* Terminal Console Output */}
             <div className="p-6 font-mono text-xs leading-relaxed text-white">
               <div className="flex items-center gap-2">
-                <span className="text-emerald-400 font-bold">sumit@dev-station</span>
+                <span className="font-bold text-[var(--hero-amber)]">sumit@dev-station</span>
                 <span className="text-white/60">~</span>
                 <span className="text-white font-bold">%</span>
                 <span className="text-white font-medium">{activeTool.command}</span>

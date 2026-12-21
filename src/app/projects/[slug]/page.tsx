@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-12 md:py-20 font-body relative overflow-hidden">
+    <div className="section-shell min-h-screen text-white py-12 md:py-20 font-body relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -134,7 +134,7 @@ export default async function ProjectPage({ params }: Props) {
       <div
         className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[600px] rounded-full blur-[120px] opacity-20 -z-10"
         style={{
-          background: "radial-gradient(circle, #FFB300 0%, transparent 70%)",
+          background: "radial-gradient(circle, #f7a833 0%, transparent 70%)",
         }}
       />
 
@@ -168,14 +168,14 @@ export default async function ProjectPage({ params }: Props) {
         {/* Hero Section */}
         <header className="border-b border-white/10 pb-12 mb-12">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="eyebrow text-[#FFB300]">{project.year}</span>
+            <span className="eyebrow text-[var(--hero-amber)]">{project.year}</span>
             <span className="text-muted-2">•</span>
             <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-0.5 text-[11px] font-accent text-white/70">
               Case Study
             </span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white">
+          <h1 className="frost-title">
             {project.title}
           </h1>
 
@@ -191,7 +191,7 @@ export default async function ProjectPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="button"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105 focus-ring shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+                className="hero-cta focus-ring inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-shadow duration-300"
               >
                 <FaGithub size={16} /> View on GitHub
               </a>
@@ -203,7 +203,7 @@ export default async function ProjectPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="button"
-                className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-white focus-ring hover:border-white/25"
+                className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[var(--hero-ink)] hover:bg-white/15"
               >
                 <ExternalLink size={15} /> Live Preview
               </a>
@@ -217,7 +217,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="lg:col-span-8 space-y-12">
             {/* Overview Section */}
             <section className="glass rounded-3xl p-8 sm:p-10">
-              <div className="flex items-center gap-2 mb-6 text-[#FFB300] font-accent text-xs font-bold uppercase tracking-widest">
+              <div className="flex items-center gap-2 mb-6 text-[var(--hero-amber)] font-accent text-xs font-bold uppercase tracking-widest">
                 <Sparkles size={14} />
                 Overview & Impact
               </div>
@@ -231,7 +231,7 @@ export default async function ProjectPage({ params }: Props) {
 
             {/* Key Features Section */}
             <section className="glass rounded-3xl p-8 sm:p-10">
-              <div className="flex items-center gap-2 mb-6 text-[#FFB300] font-accent text-xs font-bold uppercase tracking-widest">
+              <div className="flex items-center gap-2 mb-6 text-[var(--hero-amber)] font-accent text-xs font-bold uppercase tracking-widest">
                 <Layers size={14} />
                 Core Capabilities
               </div>
@@ -247,7 +247,7 @@ export default async function ProjectPage({ params }: Props) {
                   >
                     <CheckCircle2
                       size={18}
-                      className="mt-0.5 shrink-0 text-[#FFB300]"
+                      className="mt-0.5 shrink-0 text-[var(--hero-amber)]"
                     />
                     <span className="leading-relaxed">{feature}</span>
                   </li>
@@ -260,7 +260,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="lg:col-span-4 space-y-8">
             {/* Tech Stack Card */}
             <section className="glass rounded-3xl p-8">
-              <div className="flex items-center gap-2 mb-6 text-[#FFB300] font-accent text-xs font-bold uppercase tracking-widest">
+              <div className="flex items-center gap-2 mb-6 text-[var(--hero-amber)] font-accent text-xs font-bold uppercase tracking-widest">
                 <Cpu size={14} />
                 Technologies
               </div>

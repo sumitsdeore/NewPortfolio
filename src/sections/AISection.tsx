@@ -17,19 +17,19 @@ const SIMULATION_LOGS: LogStep[] = [
   {
     title: "1. Prompt Sanitization",
     status: "Guardrail Pass",
-    color: "#00E5FF",
+    color: "#ffb457",
     details: "Scanning prompt input for injection vectors and sanitizing private environment variables.",
   },
   {
     title: "2. Agent Execution",
     status: "LLM Processing",
-    color: "#FFB300",
+    color: "#ff8a3d",
     details: "Orchestrating multi-model reasoning tree to resolve logic specifications safely.",
   },
   {
     title: "3. Output Validation",
     status: "Deterministic Check",
-    color: "#6DB33F",
+    color: "#f7a833",
     details: "Parsing code syntaxes via local AST parsers to audit security and verify zero vulnerabilities.",
   },
 ];
@@ -45,7 +45,7 @@ export function AISection() {
   }, []);
 
   return (
-    <section id="ai" className="relative mx-auto max-w-6xl px-6 py-32">
+    <section id="ai" className="section-shell relative py-24 sm:py-32">
       <div className="grid items-center gap-16 lg:grid-cols-12">
         {/* Left Side: Value Cards */}
         <div className="lg:col-span-7 space-y-8">
@@ -58,22 +58,8 @@ export function AISection() {
           <div className="space-y-4">
             {/* Zap Card */}
             <Reveal delay={0.05}>
-              <div
-                className="group flex gap-4 rounded-2xl border p-5 transition-all duration-300"
-                style={{
-                  borderColor: "rgba(255, 255, 255, 0.05)",
-                  backgroundColor: "rgba(255, 255, 255, 0.01)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "#00E5FF";
-                  e.currentTarget.style.boxShadow = "0 0 20px rgba(0, 229, 255, 0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                  e.currentTarget.style.boxShadow = "none";
-                }}
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#00E5FF]/10 text-[#00E5FF]">
+              <div className="warm-card group flex gap-4 rounded-2xl p-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hero-amber)]/10 text-[var(--hero-amber)]">
                   <Zap size={20} />
                 </div>
                 <div>
@@ -89,22 +75,8 @@ export function AISection() {
 
             {/* Clock Card */}
             <Reveal delay={0.1}>
-              <div
-                className="group flex gap-4 rounded-2xl border p-5 transition-all duration-300"
-                style={{
-                  borderColor: "rgba(255, 255, 255, 0.05)",
-                  backgroundColor: "rgba(255, 255, 255, 0.01)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "#FF6C37";
-                  e.currentTarget.style.boxShadow = "0 0 20px rgba(255, 108, 55, 0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                  e.currentTarget.style.boxShadow = "none";
-                }}
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF6C37]/10 text-[#FF6C37]">
+              <div className="warm-card group flex gap-4 rounded-2xl p-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hero-ember)]/10 text-[var(--hero-ember)]">
                   <Clock size={20} />
                 </div>
                 <div>
@@ -120,22 +92,8 @@ export function AISection() {
 
             {/* Shield Card */}
             <Reveal delay={0.15}>
-              <div
-                className="group flex gap-4 rounded-2xl border p-5 transition-all duration-300"
-                style={{
-                  borderColor: "rgba(255, 255, 255, 0.05)",
-                  backgroundColor: "rgba(255, 255, 255, 0.01)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "#6DB33F";
-                  e.currentTarget.style.boxShadow = "0 0 20px rgba(109, 179, 63, 0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                  e.currentTarget.style.boxShadow = "none";
-                }}
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6DB33F]/10 text-[#6DB33F]">
+              <div className="warm-card group flex gap-4 rounded-2xl p-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--hero-amber)]/10 text-[var(--hero-amber)]">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
@@ -153,7 +111,7 @@ export function AISection() {
 
         {/* Right Side: Animated Safe Pipeline Dashboard (5 cols) */}
         <div className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070709] p-6 shadow-2xl">
+          <div className="warm-slab relative overflow-hidden rounded-2xl p-6">
             {/* Top glowing radial aura */}
             <div
               className="absolute -top-24 -right-24 h-48 w-48 rounded-full opacity-25 blur-3xl transition-all duration-700 pointer-events-none"
@@ -167,8 +125,8 @@ export function AISection() {
               <span className="font-mono text-[9px] uppercase tracking-widest text-muted">
                 secure-agent-pipeline
               </span>
-              <span className="flex items-center gap-1.5 font-mono text-[9px] text-[#6DB33F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#6DB33F] animate-ping" />
+              <span className="flex items-center gap-1.5 font-mono text-[9px] text-[var(--hero-amber)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)] animate-ping" />
                 SYSTEM_SECURE
               </span>
             </div>
@@ -192,7 +150,7 @@ export function AISection() {
                   <linearGradient id={`pipeline-grad-${activeStep}`} x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#ffffff" stopOpacity="0.1" />
                     <stop offset={`${(activeStep + 1) * 33}%`} stopColor={SIMULATION_LOGS[activeStep].color} />
-                    <stop offset="100%" stopColor="#070709" />
+                    <stop offset="100%" stopColor="#0c0806" />
                   </linearGradient>
                 </defs>
 
@@ -208,15 +166,15 @@ export function AISection() {
                 />
 
                 {/* Step 1 Node */}
-                <circle cx="50" cy="30" r="10" fill="#070709" stroke={activeStep === 0 ? SIMULATION_LOGS[0].color : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
+                <circle cx="50" cy="30" r="10" fill="#0c0806" stroke={activeStep === 0 ? SIMULATION_LOGS[0].color : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
                 <circle cx="50" cy="30" r="4" fill={activeStep === 0 ? SIMULATION_LOGS[0].color : "rgba(255,255,255,0.2)"} />
 
                 {/* Step 2 Node */}
-                <circle cx="50" cy="110" r="10" fill="#070709" stroke={activeStep === 1 ? SIMULATION_LOGS[1].color : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
+                <circle cx="50" cy="110" r="10" fill="#0c0806" stroke={activeStep === 1 ? SIMULATION_LOGS[1].color : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
                 <circle cx="50" cy="110" r="4" fill={activeStep === 1 ? SIMULATION_LOGS[1].color : "rgba(255,255,255,0.2)"} />
 
                 {/* Step 3 Node */}
-                <circle cx="50" cy="190" r="10" fill="#070709" stroke={activeStep === 2 ? SIMULATION_LOGS[2].color : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
+                <circle cx="50" cy="190" r="10" fill="#0c0806" stroke={activeStep === 2 ? SIMULATION_LOGS[2].color : "rgba(255,255,255,0.1)"} strokeWidth="1.5" />
                 <circle cx="50" cy="190" r="4" fill={activeStep === 2 ? SIMULATION_LOGS[2].color : "rgba(255,255,255,0.2)"} />
               </svg>
 

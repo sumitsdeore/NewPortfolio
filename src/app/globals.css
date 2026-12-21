@@ -2,26 +2,39 @@
 
 :root {
   color-scheme: dark;
-  --bg: #000000;
-  --bg-elevated: #050505;
-  --bg-card: #0b0b0b;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.25);
 
-  --white: #ffffff;
-  --muted: #a3a3a3;
-  --muted-2: #525252;
+  /* The landing hero sets the palette for the whole site. These are the hero's
+     own values, lifted to :root so every section, card, button and the footer
+     is drawn from the same ink, ember and amber. */
+  --hero-ink: #fff6ec;
+  --hero-ink-dim: rgba(255, 246, 236, 0.72);
+  --hero-ember: #ff8a3d;
+  --hero-amber: #f7a833;
+  --hero-ember-ink: #1c0d04; /* text on amber, ~9.5:1 */
 
-  --blue: #ffffff;
-  --purple: #ffffff;
-  --cyan: #8a8a8a;
+  --bg: #080605;
+  --bg-elevated: #0d0907;
+  --bg-card: #120c09;
+  --border: rgba(255, 246, 236, 0.10);
+  --border-hover: rgba(255, 246, 236, 0.26);
 
-  --font-display: var(--font-syncopate);
+  --white: var(--hero-ink);
+  --muted: rgba(255, 246, 236, 0.62);
+  --muted-2: rgba(255, 246, 236, 0.34);
+
+  /* Legacy accent slots, kept so existing gradients still resolve. They now
+     hold the hero's warm ramp instead of blue / purple / cyan. */
+  --blue: #ffb457;
+  --purple: var(--hero-ember);
+  --cyan: var(--hero-amber);
+
+  --font-display: var(--font-hero);
   --font-accent: var(--font-syne);
   --font-body: var(--font-plus-jakarta);
 }
 
 @theme inline {
+  --color-black: #0a0604;
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
   --color-bg-card: var(--bg-card);
@@ -42,8 +55,8 @@
 }
 
 html {
-  background-color: #000000 !important;
-  background: #000000 !important;
+  background-color: var(--bg) !important;
+  background: var(--bg) !important;
   scroll-behavior: auto;
 }
 
@@ -52,8 +65,8 @@ html.lenis {
 }
 
 body {
-  background-color: #000000 !important;
-  background: #000000 !important;
+  background-color: var(--bg) !important;
+  background: var(--bg) !important;
   color: var(--white) !important;
   font-family: var(--font-body), system-ui, sans-serif;
   overflow-x: hidden;
@@ -70,8 +83,8 @@ body {
 }
 
 ::selection {
-  background: var(--purple);
-  color: #fff;
+  background: var(--hero-ember);
+  color: var(--hero-ember-ink);
 }
 
 ::-webkit-scrollbar {
@@ -90,7 +103,8 @@ body {
 
 h1 {
   font-family: var(--font-display), sans-serif;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
+  line-height: 0.98;
 }
 
 h2, h3, h4, .font-accent {
@@ -99,16 +113,16 @@ h2, h3, h4, .font-accent {
 }
 
 .text-gradient {
-  background: none;
-  -webkit-background-clip: unset;
-  background-clip: unset;
-  color: #FFB300;
+  background-image: linear-gradient(120deg, #ffd39b 0%, #ff8a3d 62%, #f2721f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   text-shadow: none;
 }
 
 strong, b, .text-highlight {
   font-weight: 700;
-  color: #FFB300;
+  color: #ffb457;
 }
 
 .noise {
@@ -123,34 +137,40 @@ strong, b, .text-highlight {
 
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(255, 246, 236, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 246, 236, 0.05) 1px, transparent 1px);
+  background-size: 132px 132px;
 }
 
 .glass {
-  background: rgba(15, 15, 15, 0.4);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: rgba(20, 14, 10, 0.55);
+  backdrop-filter: blur(20px) saturate(1.05);
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
   border: 1px solid var(--border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 246, 236, 0.06);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass:hover {
-  background: rgba(20, 20, 20, 0.6);
+  background: rgba(28, 19, 13, 0.66);
   border-color: var(--border-hover);
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 26px rgba(255, 138, 61, 0.10), inset 0 1px 1px rgba(255, 246, 236, 0.09);
   transform: translateY(-2px);
 }
 
 .eyebrow {
   font-family: var(--font-accent), sans-serif;
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--hero-ink-dim);
+}
+
+@media (min-width: 640px) {
+  .eyebrow {
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,12 +193,7 @@ strong, b, .text-highlight {
    All values live here so the hero can be re-tuned without touching markup.
 --------------------------------------------------------------------------- */
 .hero-stage {
-  --hero-ink: #fff6ec;
-  --hero-ink-dim: rgba(255, 246, 236, 0.72);
-  --hero-ember: #ff8a3d;
-  --hero-amber: #f7a833;
-  --hero-ember-ink: #1c0d04; /* text on amber, ~9.5:1 */
-  background-color: #0a0604;
+  background-color: var(--bg);
 }
 
 .hero-backdrop {
@@ -204,7 +219,7 @@ strong, b, .text-highlight {
 .hero-vignette {
   background-image:
     radial-gradient(112% 88% at 50% 38%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.68) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.45) 86%, #060404 100%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.45) 86%, #080605 100%);
 }
 
 .hero-grain {
@@ -478,4 +493,139 @@ strong, b, .text-highlight {
     animation: none !important;
     opacity: 0 !important;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Site-wide theme, taken from the landing hero
+   The hero is the reference: warm near-black stage, ember glow, a thin 132 px
+   engineering grid, cream ink, pill controls and oversized frosted display
+   type. Everything below reuses those values so the page reads as one surface
+   from the hero to the footer.
+--------------------------------------------------------------------------- */
+
+/* The stage continues behind every section. Fixed, so the warm glow behaves
+   like light on the screen rather than a band that scrolls away. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(58% 38% at 50% -4%, rgba(255, 148, 70, 0.13) 0%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(48% 34% at 94% 22%, rgba(255, 138, 61, 0.06) 0%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(44% 32% at 4% 64%, rgba(247, 168, 51, 0.05) 0%, rgba(0, 0, 0, 0) 74%),
+    linear-gradient(180deg, #0b0806 0%, #0a0705 42%, #080605 100%);
+}
+
+/* The hero's grid, continued at the same 132 px pitch, faded so it stays
+   texture and never competes with the content. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 246, 236, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 246, 236, 0.045) 1px, transparent 1px);
+  background-size: 132px 132px;
+  -webkit-mask-image: radial-gradient(150% 120% at 50% 0%, #000 26%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: radial-gradient(150% 120% at 50% 0%, #000 26%, rgba(0, 0, 0, 0.6) 68%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* One content width and one gutter for the whole page, matching the hero's
+   max-w-[1560px] / px-5 sm:px-10 frame. */
+.section-shell {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1560px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* The hero's eyebrow: wide-tracked caps with a short hairline before it. */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Oversized frosted display type: the hero wordmark's treatment, in HTML.
+   A cream gradient at partial alpha with a hairline stroke, so the warm stage
+   and its grid read through the letterforms. */
+.frost-title {
+  font-family: var(--font-hero), "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 0.94;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  background-image: linear-gradient(
+    162deg,
+    rgba(255, 250, 244, 0.94) 0%,
+    rgba(253, 243, 230, 0.84) 32%,
+    rgba(247, 233, 215, 0.66) 66%,
+    rgba(239, 220, 196, 0.50) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 246, 236, 0.09);
+  padding-bottom: 0.08em;
+}
+
+/* Card surface: the hero nav pill's frosted glass, as a panel. */
+.warm-card {
+  position: relative;
+  border: 1px solid rgba(255, 246, 236, 0.08);
+  background-image: linear-gradient(180deg, rgba(26, 18, 12, 0.68) 0%, rgba(14, 10, 7, 0.58) 100%);
+  backdrop-filter: blur(14px) saturate(1.03);
+  -webkit-backdrop-filter: blur(14px) saturate(1.03);
+  box-shadow: 0 20px 44px -34px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 246, 236, 0.05);
+  transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-image 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.warm-card:hover {
+  border-color: rgba(255, 138, 61, 0.30);
+  box-shadow: 0 26px 54px -34px rgba(255, 110, 20, 0.35), inset 0 1px 0 rgba(255, 246, 236, 0.08);
+}
+
+/* Small tag / pill on a card, in the hero's ink. */
+.warm-chip {
+  border: 1px solid rgba(255, 246, 236, 0.10);
+  background: rgba(255, 246, 236, 0.03);
+  color: rgba(255, 246, 236, 0.66);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.warm-chip:hover {
+  border-color: rgba(255, 168, 51, 0.35);
+  color: var(--hero-ink);
+  background: rgba(247, 168, 51, 0.07);
+}
+
+/* Warm dark surface for terminals and panels that were pure #070709. */
+.warm-slab {
+  background-color: #0c0806;
+  background-image: linear-gradient(180deg, rgba(28, 19, 13, 0.55) 0%, rgba(9, 6, 4, 0.85) 100%);
+  border: 1px solid rgba(255, 246, 236, 0.09);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 246, 236, 0.05);
 }

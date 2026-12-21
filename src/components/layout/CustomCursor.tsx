@@ -61,7 +61,7 @@ export function CustomCursor() {
           x: "-50%",
           y: "-50%",
           background:
-            "radial-gradient(circle, rgba(77,124,255,0.16), rgba(155,107,255,0.08) 45%, transparent 70%)",
+            "radial-gradient(circle, rgba(255,138,61,0.18), rgba(247,168,51,0.09) 45%, transparent 70%)",
           opacity: hidden ? 0 : 1,
           transition: "opacity 0.3s ease",
         }}

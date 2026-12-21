@@ -8,14 +8,15 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 type NavbarProps = {
   /**
-   * "default" — the original dark glass bar, used outside the home page.
-   * "hero"    — floating pill bar built for the warm hero: brand left, links as
-   *             pills with the current section filled in, amber Resume pill.
+   * "hero"    — the floating pill bar the landing hero was built around:
+   *             brand left, links as pills with the current section filled in,
+   *             amber Resume pill. This is now the site default.
+   * "default" — the older dark glass bar, kept for any page that needs it.
    */
   variant?: "default" | "hero";
 };
 
-export function Navbar({ variant = "default" }: NavbarProps) {
+export function Navbar({ variant = "hero" }: NavbarProps) {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);

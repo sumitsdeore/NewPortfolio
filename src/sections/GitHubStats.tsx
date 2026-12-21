@@ -65,7 +65,7 @@ export function GitHubStats() {
   }, []);
 
   return (
-    <section className="relative mx-auto max-w-6xl px-6 py-32">
+    <section className="section-shell relative py-24 sm:py-32">
       <SectionHeading
         eyebrow="Open Source"
         title="What I've been building on GitHub."
@@ -87,7 +87,7 @@ export function GitHubStats() {
         <div className="mt-12 space-y-6">
           {/* Profile Banner Card */}
           {user && (
-            <div className="relative overflow-hidden rounded-3xl border border-white/5 bg-white/[0.01] p-6 backdrop-blur-md flex flex-col sm:flex-row items-center gap-6 justify-between">
+            <div className="warm-card relative overflow-hidden rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6 justify-between">
               <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                 <img
                   src={user.avatar_url}
@@ -111,7 +111,7 @@ export function GitHubStats() {
                 href={user.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2 rounded-full border border-white/10 bg-white text-black px-5 py-2 text-xs font-semibold hover:bg-white/90 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+                className="hero-cta group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-shadow duration-300"
               >
                 <FaGithub size={14} />
                 Visit GitHub
@@ -129,16 +129,7 @@ export function GitHubStats() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/repo block relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.01] p-6 shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-[1.01]"
-                    style={{ borderColor: "rgba(255, 255, 255, 0.05)" }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = langColor;
-                      e.currentTarget.style.boxShadow = `0 0 20px ${langColor}12`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
+                    className="warm-card group/repo block relative overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:scale-[1.01]"
                   >
                     <div className="flex items-start justify-between">
                       <span className="flex items-center gap-2 font-display text-sm text-white group-hover/repo:text-white transition-colors">
@@ -162,10 +153,10 @@ export function GitHubStats() {
 
                     <div className="mt-4 pt-4 border-t border-white/5 flex gap-4 text-xs text-muted">
                       <span className="flex items-center gap-1">
-                        <FaStar size={11} className="text-[#FFB300]" /> {repo.stargazers_count} stars
+                        <FaStar size={11} className="text-[var(--hero-amber)]" /> {repo.stargazers_count} stars
                       </span>
                       <span className="flex items-center gap-1">
-                        <FaCodeBranch size={11} className="text-[#2496ED]" /> {repo.forks_count} forks
+                        <FaCodeBranch size={11} className="text-[var(--hero-ember)]" /> {repo.forks_count} forks
                       </span>
                     </div>
                   </a>

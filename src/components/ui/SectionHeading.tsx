@@ -11,21 +11,21 @@ export function SectionHeading({
   description?: string;
   align?: "left" | "center";
 }) {
+  const centered = align === "center";
+
   return (
-    <div className={align === "center" ? "text-center" : "text-left"}>
+    <div className={centered ? "flex flex-col items-center text-center" : "text-left"}>
       <Reveal>
-        <span className="eyebrow">{eyebrow}</span>
+        <span className="eyebrow hero-eyebrow">{eyebrow}</span>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-3 text-4xl font-medium text-white sm:text-5xl">
-          {title}
-        </h2>
+        <h2 className="frost-title mt-4 text-balance">{title}</h2>
       </Reveal>
       {description && (
         <Reveal delay={0.16}>
           <p
-            className={`mt-4 max-w-xl text-muted ${
-              align === "center" ? "mx-auto" : ""
+            className={`mt-4 max-w-xl text-[13px] leading-relaxed text-[var(--hero-ink-dim)] sm:text-[13.5px] ${
+              centered ? "mx-auto" : ""
             }`}
           >
             {description}

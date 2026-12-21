@@ -20,7 +20,7 @@ function ProjectCard({
   return (
     <motion.article
       whileHover="hover"
-      className="group relative glass flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-3xl p-8 text-left sm:h-[470px] sm:w-[520px] sm:shrink-0 sm:snap-start"
+      className="warm-card group relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-2xl p-8 text-left sm:h-[470px] sm:w-[520px] sm:shrink-0 sm:snap-start"
     >
       <motion.div
         variants={{ hover: { scale: 1.06 } }}
@@ -28,7 +28,7 @@ function ProjectCard({
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(155deg, rgba(255, 0, 127, 0.35), rgba(12, 9, 21, 0.95) 55%, rgba(0, 246, 255, 0.25))",
+            "linear-gradient(155deg, rgba(255, 138, 61, 0.30), rgba(16, 11, 8, 0.95) 55%, rgba(247, 168, 51, 0.20))",
         }}
       />
       <div className="absolute inset-0 -z-10 grid-bg opacity-30" />
@@ -36,7 +36,7 @@ function ProjectCard({
         variants={{ hover: { opacity: 1 } }}
         initial={{ opacity: 0 }}
         className="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full blur-3xl"
-        style={{ background: "radial-gradient(circle, var(--blue), transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, var(--hero-ember), transparent 70%)" }}
       />
 
       <span className="eyebrow">{project.year}</span>
@@ -49,7 +49,7 @@ function ProjectCard({
         {project.tech.map((t) => (
           <span
             key={t}
-            className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[11px] text-muted"
+            className="warm-chip rounded-full px-2.5 py-1 text-[11px]"
           >
             {t}
           </span>
@@ -63,7 +63,7 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="button"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-transform hover:scale-[1.03] focus-ring"
+            className="hero-cta focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-bold transition-shadow duration-300"
           >
             Live site <ArrowUpRight size={13} />
           </a>
@@ -74,7 +74,7 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="button"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/30 focus-ring"
+            className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15"
           >
             <FaGithub size={13} /> GitHub
           </a>
@@ -103,7 +103,7 @@ function ProjectModal({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[95] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[95] flex items-center justify-center bg-[#060404]/85 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <motion.div
@@ -112,7 +112,7 @@ function ProjectModal({
         exit={{ opacity: 0, y: 20, scale: 0.98 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="glass relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-8 sm:p-10"
+        className="warm-card relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-8 sm:p-10"
       >
         <button
           onClick={onClose}
@@ -124,7 +124,7 @@ function ProjectModal({
         </button>
 
         <span className="eyebrow">{project.year}</span>
-        <h3 className="mt-3 font-display text-3xl text-white sm:text-4xl">
+        <h3 className="mt-3 font-display text-3xl uppercase tracking-tight text-white sm:text-4xl">
           {project.title}
         </h3>
         <p className="mt-4 text-muted">{project.longDescription}</p>
@@ -134,7 +134,7 @@ function ProjectModal({
           <ul className="mt-3 space-y-2">
             {project.features.map((f) => (
               <li key={f} className="flex gap-3 text-sm text-muted">
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan" />
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--hero-amber)]" />
                 {f}
               </li>
             ))}
@@ -147,7 +147,7 @@ function ProjectModal({
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-muted"
+                className="warm-chip rounded-full px-3 py-1 text-xs"
               >
                 {t}
               </span>
@@ -159,7 +159,7 @@ function ProjectModal({
           <Link
             href={`/projects/${project.slug}`}
             data-cursor="button"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105 focus-ring shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+            className="hero-cta focus-ring inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-shadow duration-300"
           >
             View full case study <ArrowUpRight size={15} />
           </Link>
@@ -169,7 +169,7 @@ function ProjectModal({
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="button"
-              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-white focus-ring hover:border-white/25"
+              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[var(--hero-ink)] hover:bg-white/15"
             >
               Live site <ArrowUpRight size={14} />
             </a>
@@ -180,7 +180,7 @@ function ProjectModal({
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="button"
-              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-white focus-ring hover:border-white/25"
+              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[var(--hero-ink)] hover:bg-white/15"
             >
               <FaGithub size={15} /> GitHub
             </a>
@@ -195,8 +195,8 @@ export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="relative py-32">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="projects" className="relative py-24 sm:py-32">
+      <div className="section-shell">
         <SectionHeading
           eyebrow="Selected work"
           title="Featured projects."
@@ -204,7 +204,8 @@ export function Projects() {
         />
       </div>
 
-      <Reveal className="mt-14 flex flex-col gap-6 px-6 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-row sm:snap-x sm:snap-mandatory sm:overflow-x-auto md:px-[max(1.5rem,calc((100vw-72rem)/2))]">
+      <div className="section-shell">
+      <Reveal className="mt-12 flex flex-col gap-6 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-row sm:snap-x sm:snap-mandatory sm:overflow-x-auto">
         {PROJECTS.map((project) => (
           <ProjectCard
             key={project.slug}
@@ -213,6 +214,7 @@ export function Projects() {
           />
         ))}
       </Reveal>
+      </div>
 
       <AnimatePresence>
         {active && (

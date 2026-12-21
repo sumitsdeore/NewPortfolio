@@ -22,7 +22,7 @@ const TIMELINE_STEPS: StoryStep[] = [
     year: "2023 — 2026",
     title: "MIT WPU Pune",
     subtitle: "Bachelors of Computer Applications",
-    color: "#00E5FF",
+    color: "#ffb457",
     icon: Code2,
     text: (
       <>
@@ -35,7 +35,7 @@ const TIMELINE_STEPS: StoryStep[] = [
     year: "2026",
     title: "Web Intern @ Àkanní",
     subtitle: "Translating Design to Logic",
-    color: "#FF6C37",
+    color: "#ff8a3d",
     icon: Compass,
     text: (
       <>
@@ -48,7 +48,7 @@ const TIMELINE_STEPS: StoryStep[] = [
     year: "2026 — 2028",
     title: "VIT Vellore & AI",
     subtitle: "Online Masters in Computer Applications",
-    color: "#FF2A54",
+    color: "#f2721f",
     icon: Cpu,
     text: (
       <>
@@ -62,7 +62,7 @@ export function About() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-6 py-32">
+    <section id="about" className="section-shell relative py-24 sm:py-32">
       <SectionHeading
         eyebrow="Story"
         title="My Creative Journey"
@@ -102,7 +102,7 @@ export function About() {
                   role="button"
                   tabIndex={0}
                   aria-label={`Show ${step.title} journey node`}
-                  className="group relative cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[#FFB300] rounded-2xl"
+                  className="group relative cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[var(--hero-amber)] rounded-2xl"
                 >
                   {/* Glowing timeline node */}
                   <div
@@ -154,7 +154,7 @@ export function About() {
 
         {/* Right Column: Narrative Story Box (7 cols) */}
         <div className="lg:col-span-7 flex flex-col justify-center">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.01] p-8 backdrop-blur-md">
+          <div className="warm-card relative overflow-hidden rounded-2xl p-8">
             {/* Top decorative glow */}
             <div
               className="absolute -top-24 -right-24 h-48 w-48 rounded-full opacity-20 blur-3xl transition-all duration-700 pointer-events-none"

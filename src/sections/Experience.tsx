@@ -34,14 +34,14 @@ const TECH_BADGES: Record<string, TechBadge> = {
 };
 
 const EXP_COLORS = {
-  akanni: "#FF6C37",
-  vit: "#FF2A54",
-  mit: "#00E5FF",
+  akanni: "#ff8a3d",
+  vit: "#f2721f",
+  mit: "#ffb457",
 };
 
 export function Experience() {
   return (
-    <section id="experience" className="relative mx-auto max-w-5xl px-6 py-32">
+    <section id="experience" className="section-shell relative py-24 sm:py-32">
       <SectionHeading eyebrow="Journey" title="Experience & Education" align="center" />
 
       <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2">
@@ -70,27 +70,13 @@ export function Experience() {
               <Reveal key={job.org} delay={i * 0.1} className="relative">
                 {/* Timeline dot */}
                 <div
-                  className="absolute -left-[33px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border bg-black transition-all duration-300 shadow-[0_0_10px_rgba(255,108,55,0.2)]"
+                  className="absolute -left-[33px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border bg-black transition-all duration-300 shadow-[0_0_10px_rgba(255,138,61,0.2)]"
                   style={{ borderColor: EXP_COLORS.akanni }}
                 >
                   <span className="h-1 w-1 rounded-full" style={{ backgroundColor: EXP_COLORS.akanni }} />
                 </div>
 
-                <div
-                  className="rounded-2xl border p-6 transition-all duration-300 hover:bg-white/[0.02]"
-                  style={{
-                    borderColor: "rgba(255, 255, 255, 0.05)",
-                    backgroundColor: "rgba(255, 255, 255, 0.01)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = EXP_COLORS.akanni;
-                    e.currentTarget.style.boxShadow = `0 0 25px ${EXP_COLORS.akanni}12`;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
-                >
+                <div className="warm-card rounded-2xl p-6">
                   <span className="font-accent text-[10px] font-bold tracking-widest uppercase" style={{ color: EXP_COLORS.akanni }}>
                     {job.period}
                   </span>
@@ -171,21 +157,7 @@ export function Experience() {
                     <span className="h-1 w-1 rounded-full" style={{ backgroundColor: eduColor }} />
                   </div>
 
-                  <div
-                    className="rounded-2xl border p-6 transition-all duration-300 hover:bg-white/[0.02]"
-                    style={{
-                      borderColor: "rgba(255, 255, 255, 0.05)",
-                      backgroundColor: "rgba(255, 255, 255, 0.01)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = eduColor;
-                      e.currentTarget.style.boxShadow = `0 0 25px ${eduColor}12`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
+                  <div className="warm-card rounded-2xl p-6">
                     <span className="font-accent text-[10px] font-bold tracking-widest uppercase" style={{ color: eduColor }}>
                       {edu.period}
                     </span>

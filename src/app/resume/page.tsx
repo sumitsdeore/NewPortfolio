@@ -81,7 +81,7 @@ const breadcrumbLd = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-12 md:py-24 font-body relative overflow-hidden">
+    <div className="section-shell min-h-screen text-white py-12 md:py-24 font-body relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
@@ -103,7 +103,7 @@ export default function ResumePage() {
           <a
             href="/resume.pdf"
             download="Sumit-Deore-Resume.pdf"
-            className="group flex items-center gap-2 rounded-full border border-white/10 bg-white text-black px-5 py-2 text-xs font-semibold hover:bg-white/90 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+            className="hero-cta group flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-shadow duration-300"
           >
             <Download size={14} />
             Download PDF
@@ -114,7 +114,7 @@ export default function ResumePage() {
         <header className="border-b border-white/10 pb-10 mb-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="font-accent text-xs font-bold tracking-widest text-[#FFB300] uppercase">
+              <span className="font-accent text-xs font-bold tracking-widest text-[var(--hero-amber)] uppercase">
                 Interactive CV
               </span>
               <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase mt-2 tracking-tight">
@@ -168,9 +168,9 @@ export default function ResumePage() {
           {/* Left Column: Experience & Projects (7 cols) */}
           <div className="lg:col-span-7 space-y-10">
             {/* Experience block */}
-            <section className="rounded-3xl border border-white/5 bg-white/[0.01] p-8 backdrop-blur-md">
-              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[#FFB300] mb-8 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FFB300]" />
+            <section className="warm-card rounded-2xl p-8">
+              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[var(--hero-amber)] mb-8 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]" />
                 Work Experience
               </h2>
 
@@ -212,9 +212,9 @@ export default function ResumePage() {
             </section>
 
             {/* Projects block */}
-            <section className="rounded-3xl border border-white/5 bg-white/[0.01] p-8 backdrop-blur-md space-y-10">
-              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[#FFB300] flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FFB300]" />
+            <section className="warm-card rounded-2xl p-8 space-y-10">
+              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[var(--hero-amber)] flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]" />
                 Featured Projects
               </h2>
 
@@ -351,9 +351,9 @@ export default function ResumePage() {
           {/* Right Column: Education & Technical Skills (5 cols) */}
           <div className="lg:col-span-5 space-y-10">
             {/* Education block */}
-            <section className="rounded-3xl border border-white/5 bg-white/[0.01] p-8 backdrop-blur-md">
-              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[#FFB300] mb-8 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FFB300]" />
+            <section className="warm-card rounded-2xl p-8">
+              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[var(--hero-amber)] mb-8 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]" />
                 Education
               </h2>
 
@@ -386,8 +386,8 @@ export default function ResumePage() {
 
             {/* Technical Skills block */}
             <section className="rounded-3xl border border-white/5 bg-white/[0.01] p-8 backdrop-blur-md space-y-8">
-              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[#FFB300] flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FFB300]" />
+              <h2 className="font-accent text-sm font-semibold tracking-wider uppercase text-[var(--hero-amber)] flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--hero-amber)]" />
                 Technical Skills
               </h2>
 

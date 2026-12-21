@@ -123,7 +123,7 @@ function Ring({
 
 export function TechOrbit() {
   return (
-    <section className="relative mx-auto max-w-6xl overflow-hidden px-6 py-32">
+    <section className="section-shell relative overflow-hidden py-24 sm:py-32">
       <SectionHeading
         eyebrow="Stack"
         title="Technologies I orbit around daily."

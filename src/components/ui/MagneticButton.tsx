@@ -40,9 +40,10 @@ export function MagneticButton({
 
   const styles = {
     primary:
-      "bg-white text-black hover:shadow-[0_0_30px_-4px_rgba(77,124,255,0.6)]",
-    secondary: "glass text-white hover:border-[var(--border-hover)]",
-    ghost: "text-white underline-offset-4 hover:underline",
+      "hero-cta text-[var(--hero-ember-ink)] hover:shadow-[0_16px_38px_-12px_rgba(255,138,61,0.85)]",
+    secondary:
+      "hero-pill text-[var(--hero-ink)] hover:bg-white/15",
+    ghost: "text-[var(--hero-ink)] underline-offset-4 hover:underline",
   };
 
   const Component = href ? motion.a : motion.button;

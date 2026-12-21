@@ -8,10 +8,10 @@ import { SITE } from "@/data/site";
 import { Loader2, Check } from "lucide-react";
 
 const fieldClass =
-  "peer w-full rounded-xl border border-[var(--border)] bg-white/[0.02] px-4 pb-2.5 pt-5 text-sm text-white outline-none transition-colors focus:border-blue placeholder-transparent";
+  "peer w-full rounded-xl border border-[rgba(255,246,236,0.12)] bg-white/[0.03] px-4 pb-2.5 pt-5 text-sm text-white outline-none transition-colors focus:border-[var(--hero-amber)] placeholder-transparent";
 
 const labelClass =
-  "pointer-events-none absolute left-4 top-4 text-sm text-muted transition-all peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:text-blue peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[11px]";
+  "pointer-events-none absolute left-4 top-4 text-sm text-muted transition-all peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:text-[var(--hero-amber)] peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[11px]";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "sent">("idle");
@@ -44,21 +44,22 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative mx-auto max-w-4xl px-6 py-32">
+    <section id="contact" className="section-shell relative py-24 sm:py-32">
+      <div className="mx-auto max-w-3xl">
       <Reveal>
         <span className="eyebrow">Contact</span>
-        <h2 className="mt-3 text-balance text-4xl font-medium text-white sm:text-5xl">
+        <h2 className="frost-title mt-4 text-balance">
           Let&apos;s build something{" "}
           <span className="text-gradient">intelligent</span> together.
         </h2>
-        <p className="mt-4 max-w-lg text-muted">
+        <p className="mt-4 max-w-lg text-[var(--hero-ink-dim)]">
           Have a project in mind, or just want to talk shop about AI and
           software? My inbox is open.
         </p>
       </Reveal>
 
       <Reveal delay={0.15}>
-        <form onSubmit={handleSubmit} className="glass mt-12 rounded-3xl p-6 sm:p-10">
+        <form onSubmit={handleSubmit} className="warm-card mt-12 rounded-2xl p-6 sm:p-10">
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="relative">
               <input
@@ -135,6 +136,7 @@ export function Contact() {
           </div>
         </form>
       </Reveal>
+      </div>
     </section>
   );
 }

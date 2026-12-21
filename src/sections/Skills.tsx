@@ -54,7 +54,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Frontend",
     description: "Developing responsive client-side interfaces and complex web architectures.",
-    glowColor: "#00E5FF",
+    glowColor: "#ffb457",
     items: [
       { name: "React", icon: FaReact, color: "#61DAFB" },
       { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
@@ -70,7 +70,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Backend",
     description: "Architecting secure database architectures and robust back-end APIs.",
-    glowColor: "#6DB33F",
+    glowColor: "#f7a833",
     items: [
       { name: "Java 21", icon: FaJava, color: "#E76F00" },
       { name: "Spring Boot", icon: SiSpringboot, color: "#6DB33F" },
@@ -85,7 +85,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "AI & Automation",
     description: "Orchestrating agent workflows, memory structures, and model completions.",
-    glowColor: "#FFB300",
+    glowColor: "#ff8a3d",
     items: [
       { name: "Google Antigravity", icon: SiGoogle, color: "#4285F4" },
       { name: "LangChain", icon: SiLangchain, color: "#13C67C" },
@@ -99,7 +99,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Tools & Cloud",
     description: "Managing deployments, version history, task boards, and shell terminals.",
-    glowColor: "#FF2A54",
+    glowColor: "#f2721f",
     items: [
       { name: "Git", icon: SiGit, color: "#F05032" },
       { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
@@ -117,7 +117,7 @@ const SKILL_GROUPS: SkillGroup[] = [
 
 export function Skills() {
   return (
-    <section id="skills" className="relative mx-auto max-w-6xl px-6 py-32">
+    <section id="skills" className="section-shell relative py-24 sm:py-32">
       <SectionHeading
         eyebrow="Skills"
         title="A toolkit built for shipping real products."
@@ -130,7 +130,7 @@ export function Skills() {
             <motion.div
               whileHover={{ y: -6 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/5 bg-white/[0.01] p-8 backdrop-blur-md transition-colors hover:border-white/10"
+              className="warm-card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-8"
             >
               {/* Radial glow aura */}
               <div
@@ -154,15 +154,15 @@ export function Skills() {
                     return (
                       <li
                         key={item.name}
-                        className="flex items-center gap-1.5 rounded-full border border-white/5 bg-white/[0.02] px-3 py-1.5 text-xs text-muted transition-all duration-300 hover:text-white"
-                        style={{ borderColor: "rgba(255, 255, 255, 0.05)" }}
+                        className="warm-chip flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs"
+                        style={{ borderColor: "rgba(255, 246, 236, 0.08)" }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.borderColor = item.color;
-                          e.currentTarget.style.backgroundColor = `${item.color}08`;
+                          e.currentTarget.style.borderColor = "rgba(247, 168, 51, 0.45)";
+                          e.currentTarget.style.backgroundColor = "rgba(247, 168, 51, 0.08)";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
-                          e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.02)";
+                          e.currentTarget.style.borderColor = "rgba(255, 246, 236, 0.08)";
+                          e.currentTarget.style.backgroundColor = "rgba(255, 246, 236, 0.03)";
                         }}
                       >
                         <SkillIcon size={13} style={{ color: item.color }} />
