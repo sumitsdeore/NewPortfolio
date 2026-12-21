@@ -216,7 +216,7 @@ export function Hero() {
         {/* Portrait: in flow on phones so it can never cover the buttons,
             pinned to the bottom on larger screens, in front of the name. */}
         <div className="relative z-10 mx-auto -mt-[8%] w-[56%] max-w-[240px] sm:absolute sm:bottom-0 sm:left-[57.5%] sm:mx-0 sm:mt-0 sm:h-[86svh] xl:h-[88svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
-          <PointerParallax strength={16} rotate={2} className="w-full sm:h-full">
+          <PointerParallax strength={16} rotate={2} scale={1.04} className="w-full sm:h-full">
             <div
               style={PORTRAIT_ENTER}
               className="hero-portrait enter-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]"

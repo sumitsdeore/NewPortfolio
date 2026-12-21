@@ -17,11 +17,13 @@ export function PointerParallax({
   className,
   strength = 10,
   rotate = 0,
+  scale = 1,
 }: {
   children: ReactNode;
   className?: string;
   strength?: number;
   rotate?: number;
+  scale?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -44,7 +46,7 @@ export function PointerParallax({
         rotate === 0
           ? ""
           : ` rotateX(${ry.toFixed(2)}deg) rotateY(${rx.toFixed(2)}deg)`;
-      el.style.transform = move + turn;
+      el.style.transform = `${move}${turn}${scale === 1 ? "" : ` scale(${scale})`}`;
     };
 
     const onMove = (event: PointerEvent) => {
@@ -63,7 +65,7 @@ export function PointerParallax({
       if (frame) cancelAnimationFrame(frame);
       el.style.transform = "";
     };
-  }, [strength, rotate]);
+  }, [strength, rotate, scale]);
 
   return (
     <div
