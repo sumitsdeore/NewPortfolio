@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -144,6 +145,7 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
+  const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -167,6 +169,21 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
   }, []);
 
   const x = useTransform(progress, [0, 1], [0, -travel]);
+
+  // Reduced motion: no pin, no stack, no drift. The cards simply sit in a row.
+  if (reduce) {
+    return (
+      <div className="section-shell mt-12 hidden gap-6 overflow-x-auto pb-4 md:flex">
+        {PROJECTS.map((project) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            onOpen={() => onOpen(project)}
+          />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div ref={sectionRef} className="relative hidden md:block md:h-[240vh]">
