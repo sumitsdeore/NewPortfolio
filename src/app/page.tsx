@@ -42,7 +42,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <Navbar variant="hero" />
-      <main className="relative overflow-hidden">
+      <main className="relative overflow-x-clip">
         <Hero />
         <Projects />
         <About />

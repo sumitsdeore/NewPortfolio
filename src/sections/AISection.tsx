@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionGlow } from "@/components/motion/SectionGlow";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -45,7 +47,8 @@ export function AISection() {
   }, []);
 
   return (
-    <section id="ai" className="section-shell relative py-24 sm:py-32">
+    <section id="ai" className="section-shell relative isolate py-24 sm:py-32">
+      <SectionGlow align="right" size={0.1} />
       <div className="grid items-center gap-16 lg:grid-cols-12">
         {/* Left Side: Value Cards */}
         <div className="lg:col-span-7 space-y-8">

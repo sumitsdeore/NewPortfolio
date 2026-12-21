@@ -1,11 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionGlow } from "@/components/motion/SectionGlow";
+import { Tilt3D } from "@/components/motion/Tilt3D";
 import { PROJECTS, type Project } from "@/data/projects";
 
 import Link from "next/link";
@@ -13,81 +22,168 @@ import Link from "next/link";
 function ProjectCard({
   project,
   onOpen,
+  depth = false,
 }: {
   project: Project;
   onOpen: () => void;
+  depth?: boolean;
 }) {
   return (
-    <motion.article
-      whileHover="hover"
-      className="warm-card group relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-2xl p-8 text-left sm:h-[470px] sm:w-[520px] sm:shrink-0 sm:snap-start"
-    >
-      <motion.div
-        variants={{ hover: { scale: 1.06 } }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0 -z-10"
+    <article className="warm-card group relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-2xl p-8 text-left sm:h-[470px] sm:w-[520px] sm:shrink-0">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         style={{
           background:
             "linear-gradient(155deg, rgba(255, 138, 61, 0.30), rgba(16, 11, 8, 0.95) 55%, rgba(247, 168, 51, 0.20))",
         }}
       />
-      <div className="absolute inset-0 -z-10 grid-bg opacity-30" />
-      <motion.div
-        variants={{ hover: { opacity: 1 } }}
-        initial={{ opacity: 0 }}
-        className="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full blur-3xl"
+      <div aria-hidden="true" className="absolute inset-0 -z-10 grid-bg opacity-30" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 -z-10 h-64 w-64 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
         style={{ background: "radial-gradient(circle, var(--hero-ember), transparent 70%)" }}
       />
 
-      <span className="eyebrow">{project.year}</span>
-      <h3 className="mt-3 font-display text-3xl text-white">{project.title}</h3>
-      <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-        {project.summary}
-      </p>
+      <div
+        className="relative"
+        style={depth ? { transform: "translateZ(38px)" } : undefined}
+      >
+        <span className="eyebrow">{project.year}</span>
+        <h3 className="mt-3 font-display text-3xl uppercase tracking-tight text-white">
+          {project.title}
+        </h3>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--hero-ink-dim)]">
+          {project.summary}
+        </p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.tech.map((t) => (
-          <span
-            key={t}
-            className="warm-chip rounded-full px-2.5 py-1 text-[11px]"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.tech.map((t) => (
+            <span key={t} className="warm-chip rounded-full px-2.5 py-1 text-[11px]">
+              {t}
+            </span>
+          ))}
+        </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        {project.links.live && (
-          <a
-            href={project.links.live}
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {project.links.live && (
+            <a
+              href={project.links.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="button"
+              className="hero-cta focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-bold transition-shadow duration-300"
+            >
+              Live site <ArrowUpRight size={13} />
+            </a>
+          )}
+          {project.links.github && (
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="button"
+              className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15"
+            >
+              <FaGithub size={13} /> GitHub
+            </a>
+          )}
+          <button
+            onClick={onOpen}
             data-cursor="button"
-            className="hero-cta focus-ring inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-bold transition-shadow duration-300"
+            className="focus-ring inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-[var(--hero-ink-dim)] transition-colors hover:text-[var(--hero-ink)]"
           >
-            Live site <ArrowUpRight size={13} />
-          </a>
-        )}
-        {project.links.github && (
-          <a
-            href={project.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="button"
-            className="hero-pill focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold text-[var(--hero-ink)] transition-colors duration-300 hover:bg-white/15"
-          >
-            <FaGithub size={13} /> GitHub
-          </a>
-        )}
-        <button
-          onClick={onOpen}
-          data-cursor="button"
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted transition-colors hover:text-white focus-ring"
-        >
-          Case study <ArrowUpRight size={13} />
-        </button>
+            Case study <ArrowUpRight size={13} />
+          </button>
+        </div>
       </div>
-    </motion.article>
+    </article>
+  );
+}
+
+/**
+ * One card in the pinned stack.
+ *
+ * The card starts low, slightly turned and dimmed, then rises, straightens and
+ * comes forward as the section scrolls. Each card starts a little later than
+ * the one before it, so the row assembles rather than snapping into place.
+ * Transform and opacity only, driven by the section's scroll progress.
+ */
+function StackCard({
+  project,
+  index,
+  progress,
+  onOpen,
+}: {
+  project: Project;
+  index: number;
+  progress: MotionValue<number>;
+  onOpen: () => void;
+}) {
+  const start = 0.06 + index * 0.11;
+  const y = useTransform(progress, [start, start + 0.32], [190, 0]);
+  const rotate = useTransform(progress, [start, start + 0.32], [7, 0]);
+  const scale = useTransform(progress, [start, start + 0.32], [0.93, 1]);
+  const opacity = useTransform(progress, [start, start + 0.2], [0.25, 1]);
+
+  return (
+    <motion.div style={{ y, rotate, scale, opacity }} className="preserve-3d">
+      <Tilt3D className="tilt-card">
+        <ProjectCard project={project} onOpen={onOpen} depth />
+      </Tilt3D>
+    </motion.div>
+  );
+}
+
+/**
+ * Desktop: the section pins for a couple of screens. The cards come forward in
+ * a staggered stack while the row itself drifts sideways by exactly the amount
+ * it overflows the viewport, measured on mount and on resize.
+ */
+function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [travel, setTravel] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.4,
+  });
+
+  useEffect(() => {
+    const measure = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      setTravel(Math.max(0, track.scrollWidth - window.innerWidth + 96));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  const x = useTransform(progress, [0, 1], [0, -travel]);
+
+  return (
+    <div ref={sectionRef} className="relative hidden md:block md:h-[240vh]">
+      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+        <motion.div ref={trackRef} style={{ x }} className="flex gap-6 px-10">
+          {PROJECTS.map((project, index) => (
+            <StackCard
+              key={project.slug}
+              project={project}
+              index={index}
+              progress={progress}
+              onOpen={() => onOpen(project)}
+            />
+          ))}
+        </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -118,7 +214,7 @@ function ProjectModal({
           onClick={onClose}
           data-cursor="button"
           aria-label="Close project details"
-          className="absolute right-6 top-6 rounded-full border border-[var(--border)] p-2 text-muted hover:text-white focus-ring"
+          className="absolute right-6 top-6 rounded-full border border-[var(--border)] p-2 text-[var(--hero-ink-dim)] hover:text-[var(--hero-ink)] focus-ring"
         >
           <X size={16} />
         </button>
@@ -127,13 +223,13 @@ function ProjectModal({
         <h3 className="mt-3 font-display text-3xl uppercase tracking-tight text-white sm:text-4xl">
           {project.title}
         </h3>
-        <p className="mt-4 text-muted">{project.longDescription}</p>
+        <p className="mt-4 text-[var(--hero-ink-dim)]">{project.longDescription}</p>
 
         <div className="mt-8">
-          <h4 className="font-display text-sm text-white">Key features</h4>
+          <h4 className="font-display text-sm uppercase tracking-wide text-white">Key features</h4>
           <ul className="mt-3 space-y-2">
             {project.features.map((f) => (
-              <li key={f} className="flex gap-3 text-sm text-muted">
+              <li key={f} className="flex gap-3 text-sm text-[var(--hero-ink-dim)]">
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--hero-amber)]" />
                 {f}
               </li>
@@ -142,13 +238,10 @@ function ProjectModal({
         </div>
 
         <div className="mt-8">
-          <h4 className="font-display text-sm text-white">Tech stack</h4>
+          <h4 className="font-display text-sm uppercase tracking-wide text-white">Tech stack</h4>
           <div className="mt-3 flex flex-wrap gap-2">
             {project.tech.map((t) => (
-              <span
-                key={t}
-                className="warm-chip rounded-full px-3 py-1 text-xs"
-              >
+              <span key={t} className="warm-chip rounded-full px-3 py-1 text-xs">
                 {t}
               </span>
             ))}
@@ -195,7 +288,9 @@ export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32">
+    <section id="projects" className="relative isolate py-24 sm:py-32">
+      <SectionGlow align="right" size={0.12} />
+
       <div className="section-shell">
         <SectionHeading
           eyebrow="Selected work"
@@ -204,16 +299,15 @@ export function Projects() {
         />
       </div>
 
-      <div className="section-shell">
-      <Reveal className="mt-12 flex flex-col gap-6 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-row sm:snap-x sm:snap-mandatory sm:overflow-x-auto">
-        {PROJECTS.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            onOpen={() => setActive(project)}
-          />
+      <PinnedProjects onOpen={setActive} />
+
+      {/* Phones: the same cards, one under the other, revealed as they arrive. */}
+      <div className="section-shell mt-12 flex flex-col gap-6 md:hidden">
+        {PROJECTS.map((project, index) => (
+          <Reveal key={project.slug} delay={index * 0.08} scale={0.97}>
+            <ProjectCard project={project} onOpen={() => setActive(project)} />
+          </Reveal>
         ))}
-      </Reveal>
       </div>
 
       <AnimatePresence>

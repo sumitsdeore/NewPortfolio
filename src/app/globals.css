@@ -629,3 +629,72 @@ body::after {
   border: 1px solid rgba(255, 246, 236, 0.09);
   box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 246, 236, 0.05);
 }
+
+/* ---------------------------------------------------------------------------
+   Motion system: depth, scroll and reveals
+   Every rule here moves transform or opacity only. Nothing animates layout, and
+   every effect has a still, fully visible fallback.
+--------------------------------------------------------------------------- */
+
+[data-reveal] {
+  transition-property: opacity, transform;
+  transition-duration: 700ms, 900ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Hidden only while the reveal system is armed by the head script. */
+html[data-reveal="on"] [data-reveal="out"] {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 24px), 0) scale(var(--reveal-scale, 1));
+}
+
+html[data-reveal="on"] [data-reveal="in"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Masked heading reveal: the line rises out of its own clipped box. */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+html[data-reveal="on"] .reveal-mask > [data-reveal="out"] {
+  transform: translate3d(0, 105%, 0);
+}
+
+/* 3D helpers */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 35%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.tilt-card {
+  will-change: transform;
+}
+
+/* Phones get the flat, still version of the cards: no tilt, no depth. */
+@media (hover: none), (max-width: 767px) {
+  .tilt-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none !important;
+  }
+
+  html[data-reveal="on"] [data-reveal="out"],
+  html[data-reveal="on"] .reveal-mask > [data-reveal="out"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -18,8 +18,8 @@ export function SectionHeading({
       <Reveal>
         <span className="eyebrow hero-eyebrow">{eyebrow}</span>
       </Reveal>
-      <Reveal delay={0.08}>
-        <h2 className="frost-title mt-4 text-balance">{title}</h2>
+      <Reveal delay={0.08} mask className="mt-4">
+        <h2 className="frost-title text-balance">{title}</h2>
       </Reveal>
       {description && (
         <Reveal delay={0.16}>

@@ -5,6 +5,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { RevealController } from "@/components/motion/RevealController";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -168,6 +169,15 @@ export default function RootLayout({
         <link rel="preconnect" href="https://api.github.com" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://api.github.com" />
+        {/* Arms the reveal system before first paint, and only when the browser
+            can observe intersections and motion is welcome. If this never runs
+            - no JS, reduced motion - every reveal simply stays visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(!window.matchMedia||!('IntersectionObserver' in window))return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.dataset.reveal='on';}catch(e){}})();",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -176,6 +186,7 @@ export default function RootLayout({
       <body>
         <div className="noise" />
         <ScrollProgress />
+        <RevealController />
         <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
       </body>

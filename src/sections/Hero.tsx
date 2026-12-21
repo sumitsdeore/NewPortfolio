@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import { SITE } from "@/data/site";
+import { PointerParallax } from "@/components/motion/PointerParallax";
 
 /* ---------------------------------------------------------------------------
    HERO PORTRAIT — cut from the reference mockup
@@ -183,7 +184,9 @@ export function Hero() {
       {/* Warm full-bleed backdrop, thin grid, vignette */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="hero-backdrop absolute inset-0" />
-        <div className="hero-grid absolute inset-0" />
+        <PointerParallax className="absolute inset-0" strength={5}>
+          <div className="hero-grid absolute inset-0" />
+        </PointerParallax>
         <div className="hero-vignette absolute inset-0" />
         <div className="hero-grain absolute inset-0" />
       </div>
@@ -205,25 +208,29 @@ export function Hero() {
           aria-hidden="true"
           className="relative z-0 mt-2 w-full select-none sm:mt-1"
         >
-          <NameLockup />
+          <PointerParallax strength={9}>
+            <NameLockup />
+          </PointerParallax>
         </div>
 
         {/* Portrait: in flow on phones so it can never cover the buttons,
             pinned to the bottom on larger screens, in front of the name. */}
         <div className="relative z-10 mx-auto -mt-[8%] w-[56%] max-w-[240px] sm:absolute sm:bottom-0 sm:left-[57.5%] sm:mx-0 sm:mt-0 sm:h-[86svh] xl:h-[88svh] sm:w-auto sm:max-w-none sm:-translate-x-1/2">
-          <div
-            style={PORTRAIT_ENTER}
-            className="hero-portrait enter-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]"
-          >
-            <Image
-              src={PORTRAIT.src}
-              alt={PORTRAIT.alt}
-              fill
-              priority
-              sizes="(max-width: 640px) 60vw, 780px"
-              className="object-cover object-top"
-            />
-          </div>
+          <PointerParallax strength={16} rotate={2} className="w-full sm:h-full">
+            <div
+              style={PORTRAIT_ENTER}
+              className="hero-portrait enter-portrait relative aspect-[1600/1357] w-full [mask-image:linear-gradient(180deg,#000_84%,transparent)] sm:h-full sm:[mask-image:none]"
+            >
+              <Image
+                src={PORTRAIT.src}
+                alt={PORTRAIT.alt}
+                fill
+                priority
+                sizes="(max-width: 640px) 60vw, 780px"
+                className="object-cover object-top"
+              />
+            </div>
+          </PointerParallax>
         </div>
 
         <div className="relative z-20 mt-auto pt-3 sm:max-w-[400px] sm:pt-0 xl:max-w-[520px]">

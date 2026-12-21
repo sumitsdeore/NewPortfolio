@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionGlow } from "@/components/motion/SectionGlow";
+
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { IconType } from "react-icons";
@@ -123,7 +125,8 @@ function Ring({
 
 export function TechOrbit() {
   return (
-    <section className="section-shell relative overflow-hidden py-24 sm:py-32">
+    <section className="section-shell relative isolate overflow-hidden py-24 sm:py-32">
+      <SectionGlow align="center" size={0.1} />
       <SectionHeading
         eyebrow="Stack"
         title="Technologies I orbit around daily."

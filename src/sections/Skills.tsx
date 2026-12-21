@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionGlow } from "@/components/motion/SectionGlow";
+
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -117,7 +119,8 @@ const SKILL_GROUPS: SkillGroup[] = [
 
 export function Skills() {
   return (
-    <section id="skills" className="section-shell relative py-24 sm:py-32">
+    <section id="skills" className="section-shell relative isolate py-24 sm:py-32">
+      <SectionGlow align="right" />
       <SectionHeading
         eyebrow="Skills"
         title="A toolkit built for shipping real products."

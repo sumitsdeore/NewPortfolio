@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionGlow } from "@/components/motion/SectionGlow";
+
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EXPERIENCE, EDUCATION } from "@/data/experience";
@@ -41,7 +43,8 @@ const EXP_COLORS = {
 
 export function Experience() {
   return (
-    <section id="experience" className="section-shell relative py-24 sm:py-32">
+    <section id="experience" className="section-shell relative isolate py-24 sm:py-32">
+      <SectionGlow align="left" size={0.08} />
       <SectionHeading eyebrow="Journey" title="Experience & Education" align="center" />
 
       <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2">

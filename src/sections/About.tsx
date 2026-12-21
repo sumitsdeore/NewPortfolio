@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionGlow } from "@/components/motion/SectionGlow";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
@@ -62,7 +64,8 @@ export function About() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section id="about" className="section-shell relative py-24 sm:py-32">
+    <section id="about" className="section-shell relative isolate py-24 sm:py-32">
+      <SectionGlow align="left" />
       <SectionHeading
         eyebrow="Story"
         title="My Creative Journey"

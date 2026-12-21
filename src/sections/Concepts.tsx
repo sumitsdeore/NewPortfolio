@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionGlow } from "@/components/motion/SectionGlow";
+
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -90,7 +92,8 @@ const CONCEPTS: Concept[] = [
 
 export function Concepts() {
   return (
-    <section id="concepts" className="section-shell relative py-24 sm:py-32">
+    <section id="concepts" className="section-shell relative isolate py-24 sm:py-32">
+      <SectionGlow align="left" size={0.08} />
       <SectionHeading
         eyebrow="Practices"
         title="Core Engineering Foundations"
