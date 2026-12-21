@@ -121,15 +121,15 @@ function StackCard({
   progress: MotionValue<number>;
   onOpen: () => void;
 }) {
-  const start = 0.06 + index * 0.11;
-  const y = useTransform(progress, [start, start + 0.32], [190, 0]);
-  const rotate = useTransform(progress, [start, start + 0.32], [7, 0]);
-  const scale = useTransform(progress, [start, start + 0.32], [0.93, 1]);
-  const opacity = useTransform(progress, [start, start + 0.2], [0.25, 1]);
+  const start = 0.04 + index * 0.1;
+  const y = useTransform(progress, [start, start + 0.3], [120, 0]);
+  const rotate = useTransform(progress, [start, start + 0.3], [5, 0]);
+  const scale = useTransform(progress, [start, start + 0.3], [0.95, 1]);
+  const opacity = useTransform(progress, [start, start + 0.22], [0.55, 1]);
 
   return (
-    <motion.div style={{ y, rotate, scale, opacity }} className="preserve-3d">
-      <Tilt3D className="tilt-card">
+    <motion.div style={{ y, rotate, scale, opacity }} className="preserve-3d shrink-0">
+      <Tilt3D className="tilt-card shrink-0">
         <ProjectCard project={project} onOpen={onOpen} depth />
       </Tilt3D>
     </motion.div>
