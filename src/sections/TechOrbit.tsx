@@ -125,7 +125,7 @@ function Ring({
 
 export function TechOrbit() {
   return (
-    <section className="section-shell relative isolate overflow-hidden py-24 sm:py-32">
+    <section className="section-shell relative isolate overflow-hidden py-16 sm:py-24">
       <SectionGlow align="center" size={0.1} />
       <SectionHeading
         eyebrow="Stack"

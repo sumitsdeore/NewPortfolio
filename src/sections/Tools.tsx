@@ -175,7 +175,7 @@ export function Tools() {
   const IconComponent = activeTool.icon;
 
   return (
-    <section id="tools" className="section-shell relative isolate py-24 sm:py-32">
+    <section id="tools" className="section-shell relative isolate py-16 sm:py-24">
       <SectionGlow align="right" size={0.08} />
       <SectionHeading
         eyebrow="Tools"

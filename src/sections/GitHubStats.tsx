@@ -67,7 +67,7 @@ export function GitHubStats() {
   }, []);
 
   return (
-    <section className="section-shell relative isolate py-24 sm:py-32">
+    <section className="section-shell relative isolate py-16 sm:py-24">
       <SectionGlow align="left" size={0.08} />
       <SectionHeading
         eyebrow="Open Source"

@@ -119,7 +119,7 @@ const SKILL_GROUPS: SkillGroup[] = [
 
 export function Skills() {
   return (
-    <section id="skills" className="section-shell relative isolate py-24 sm:py-32">
+    <section id="skills" className="section-shell relative isolate py-16 sm:py-24">
       <SectionGlow align="right" />
       <SectionHeading
         eyebrow="Skills"

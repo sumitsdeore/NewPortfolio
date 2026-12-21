@@ -20,6 +20,13 @@ import { PROJECTS, type Project } from "@/data/projects";
 
 import Link from "next/link";
 
+const PROJECT_HEADING = {
+  eyebrow: "Selected work",
+  title: "Featured projects.",
+  description:
+    "A closer look at the systems and products I've architected end to end.",
+} as const;
+
 function ProjectCard({
   project,
   onOpen,
@@ -30,7 +37,7 @@ function ProjectCard({
   depth?: boolean;
 }) {
   return (
-    <article className="warm-card group relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-2xl p-8 text-left sm:h-[470px] sm:w-[520px] sm:shrink-0">
+    <article className="warm-card group relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-2xl p-8 text-left sm:h-[min(58vh,560px)] sm:w-[520px] sm:shrink-0">
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -137,9 +144,12 @@ function StackCard({
 }
 
 /**
- * Desktop: the section pins for a couple of screens. The cards come forward in
- * a staggered stack while the row itself drifts sideways by exactly the amount
- * it overflows the viewport, measured on mount and on resize.
+ * Desktop: the section pins for a couple of screens.
+ *
+ * The heading is inside the pinned frame, so it stays put for the whole pin
+ * while the cards assemble underneath it, and it releases with them when the
+ * pin ends. The row itself drifts sideways by exactly the amount it overflows
+ * the viewport, measured on mount and on resize.
  */
 function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -161,7 +171,7 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
     const measure = () => {
       const track = trackRef.current;
       if (!track) return;
-      setTravel(Math.max(0, track.scrollWidth - window.innerWidth + 96));
+      setTravel(Math.max(0, track.scrollWidth - window.innerWidth + 80));
     };
     measure();
     window.addEventListener("resize", measure);
@@ -170,35 +180,51 @@ function PinnedProjects({ onOpen }: { onOpen: (project: Project) => void }) {
 
   const x = useTransform(progress, [0, 1], [0, -travel]);
 
-  // Reduced motion: no pin, no stack, no drift. The cards simply sit in a row.
+  // Reduced motion: no pin, no stack, no drift. Heading, then the cards in a row.
   if (reduce) {
     return (
-      <div className="section-shell mt-12 hidden gap-6 overflow-x-auto pb-4 md:flex">
-        {PROJECTS.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            onOpen={() => onOpen(project)}
-          />
-        ))}
+      <div className="hidden md:block">
+        <div className="section-shell pt-24">
+          <SectionHeading {...PROJECT_HEADING} />
+        </div>
+        <div className="section-shell mt-10 flex gap-6 overflow-x-auto pb-4">
+          {PROJECTS.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              onOpen={() => onOpen(project)}
+            />
+          ))}
+        </div>
       </div>
     );
   }
 
   return (
     <div ref={sectionRef} className="relative hidden md:block md:h-[240vh]">
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <motion.div ref={trackRef} style={{ x }} className="flex gap-6 px-10">
-          {PROJECTS.map((project, index) => (
-            <StackCard
-              key={project.slug}
-              project={project}
-              index={index}
-              progress={progress}
-              onOpen={() => onOpen(project)}
-            />
-          ))}
-        </motion.div>
+      <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
+        {/* Anchored for the whole pin, released with the cards at the end. */}
+        <div className="section-shell w-full shrink-0 pt-24 pb-6">
+          <SectionHeading {...PROJECT_HEADING} />
+        </div>
+
+        <div className="flex min-h-0 flex-1 items-center overflow-hidden">
+          <motion.div
+            ref={trackRef}
+            style={{ x }}
+            className={`flex gap-6 px-10 ${travel > 0 ? "" : "mx-auto"}`}
+          >
+            {PROJECTS.map((project, index) => (
+              <StackCard
+                key={project.slug}
+                project={project}
+                index={index}
+                progress={progress}
+                onOpen={() => onOpen(project)}
+              />
+            ))}
+          </motion.div>
+        </div>
       </div>
     </div>
   );
@@ -305,21 +331,17 @@ export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="relative isolate py-24 sm:py-32">
+    <section id="projects" className="relative isolate pb-16 sm:pb-20">
       <SectionGlow align="right" size={0.12} />
 
-      <div className="section-shell">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Featured projects."
-          description="A closer look at the systems and products I've architected end to end."
-        />
+      {/* Phones: heading in normal flow, cards one under the other. */}
+      <div className="section-shell pt-20 md:hidden sm:pt-24">
+        <SectionHeading {...PROJECT_HEADING} />
       </div>
 
       <PinnedProjects onOpen={setActive} />
 
-      {/* Phones: the same cards, one under the other, revealed as they arrive. */}
-      <div className="section-shell mt-12 flex flex-col gap-6 md:hidden">
+      <div className="section-shell mt-10 flex flex-col gap-6 md:hidden">
         {PROJECTS.map((project, index) => (
           <Reveal key={project.slug} delay={index * 0.08} scale={0.97}>
             <ProjectCard project={project} onOpen={() => setActive(project)} />

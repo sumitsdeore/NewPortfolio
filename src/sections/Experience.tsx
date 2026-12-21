@@ -43,7 +43,7 @@ const EXP_COLORS = {
 
 export function Experience() {
   return (
-    <section id="experience" className="section-shell relative isolate py-24 sm:py-32">
+    <section id="experience" className="section-shell relative isolate py-16 sm:py-24">
       <SectionGlow align="left" size={0.08} />
       <SectionHeading eyebrow="Journey" title="Experience & Education" align="center" />
 
