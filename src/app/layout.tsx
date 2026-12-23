@@ -51,6 +51,12 @@ export const metadata: Metadata = {
     "Sumit Deore Portfolio",
     "Sumit Deore Pune",
     "Sumit Deore GitHub",
+    "software developer in Pune",
+    "fresher software developer Pune",
+    "full stack developer Pune",
+    "BCA graduate software developer Pune",
+    "React developer Pune",
+    "hire full stack developer Pune",
     "Full-Stack Developer",
     "React Developer",
     "Next.js Developer",
@@ -92,6 +98,13 @@ export const metadata: Metadata = {
     canonical: "https://sumitsdeore.vercel.app",
   },
   robots: { index: true, follow: true },
+  // Hints Bing and the smaller engines read for local intent. Google ignores
+  // these tags and uses the postal address in the Person schema instead.
+  other: {
+    "geo.region": "IN-MH",
+    "geo.placename": "Pune",
+    ICBM: "18.5204, 73.8567",
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     other: {
@@ -100,6 +113,19 @@ export const metadata: Metadata = {
   },
 };
 
+const PUNE = {
+  "@type": "PostalAddress",
+  addressLocality: "Pune",
+  addressRegion: "Maharashtra",
+  addressCountry: "IN",
+} as const;
+
+const DESCRIPTION =
+  "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.";
+
+// One graph for the whole site: who he is, where he works from, what he is
+// looking for, and which page this is. The Person node is defined here so every
+// page can point at it by @id.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -107,10 +133,32 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://sumitsdeore.vercel.app/#person",
       "name": "Sumit Deore",
+      "alternateName": "Sumit Sandip Deore",
       "jobTitle": "Full-Stack Developer",
       "url": "https://sumitsdeore.vercel.app",
       "image": "https://sumitsdeore.vercel.app/MyPhoto.png",
-      "description": "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
+      "email": "mailto:deoresumit09@gmail.com",
+      "description": DESCRIPTION,
+      "address": PUNE,
+      "homeLocation": {
+        "@type": "Place",
+        "address": PUNE
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Pune" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Full-Stack Developer",
+        "occupationLocation": { "@type": "City", "name": "Pune" },
+        "skills":
+          "React, Next.js, TypeScript, JavaScript, Java, Spring Boot, Node.js, PostgreSQL, MongoDB, Docker, Git"
+      },
+      "seeks": {
+        "@type": "Demand",
+        "name": "Full-time full-stack or software developer role in Pune"
+      },
       "sameAs": [
         "https://github.com/sumitsdeore",
         "https://www.linkedin.com/in/sumitsdeore/"
@@ -131,8 +179,12 @@ const jsonLd = {
         "TypeScript",
         "JavaScript",
         "Node.js",
+        "Java",
+        "Spring Boot",
         "MongoDB",
-        "Firebase",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes",
         "AI",
         "Software Engineering",
         "VS Code Extensions",
@@ -144,7 +196,8 @@ const jsonLd = {
       "@id": "https://sumitsdeore.vercel.app/#website",
       "url": "https://sumitsdeore.vercel.app",
       "name": "Sumit Deore Portfolio",
-      "description": "Full-Stack Developer in Pune building web apps and developer tools with React, Next.js, TypeScript and Java. Open to full-time roles.",
+      "description": DESCRIPTION,
+      "inLanguage": "en-IN",
       "publisher": {
         "@id": "https://sumitsdeore.vercel.app/#organization"
       }
@@ -155,10 +208,22 @@ const jsonLd = {
       "name": "Sumit Deore",
       "url": "https://sumitsdeore.vercel.app",
       "logo": "https://sumitsdeore.vercel.app/MyPhoto.png",
+      "address": PUNE,
       "sameAs": [
         "https://github.com/sumitsdeore",
         "https://www.linkedin.com/in/sumitsdeore/"
       ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://sumitsdeore.vercel.app/#profilepage",
+      "url": "https://sumitsdeore.vercel.app",
+      "name": "Sumit Deore — Full-Stack Developer in Pune",
+      "description": DESCRIPTION,
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://sumitsdeore.vercel.app/#website" },
+      "about": { "@id": "https://sumitsdeore.vercel.app/#person" },
+      "mainEntity": { "@id": "https://sumitsdeore.vercel.app/#person" }
     }
   ]
 };

@@ -45,9 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Sumit Deore Portfolio",
       images: [
         {
-          url: "https://sumitsdeore.vercel.app/icon.png",
-          width: 512,
-          height: 512,
+          url: "https://sumitsdeore.vercel.app/og.png",
+          width: 1200,
+          height: 630,
           alt: `${project.title} — Sumit Deore Portfolio`,
         },
       ],
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://sumitsdeore.vercel.app/icon.png"],
+      images: ["https://sumitsdeore.vercel.app/og.png"],
     },
   };
 }
