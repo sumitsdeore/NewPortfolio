@@ -3,6 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
+import { PuneIntro } from "@/sections/PuneIntro";
 import { Skills } from "@/sections/Skills";
 import { TechOrbit } from "@/sections/TechOrbit";
 import { Concepts } from "@/sections/Concepts";
@@ -46,6 +47,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <About />
+        <PuneIntro />
         <Skills />
         <Concepts />
         <Tools />
